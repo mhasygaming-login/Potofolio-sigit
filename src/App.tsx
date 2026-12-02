@@ -133,7 +133,7 @@ export default function App() {
   };
 
   return (
-    <div className="theme-surface-transition relative min-h-screen bg-[var(--bg)] pb-16 text-[var(--text)] md:pb-0">
+    <div className="theme-surface-transition relative min-h-screen bg-[var(--bg)] pb-[calc(4.5rem+env(safe-area-inset-bottom))] text-[var(--text)] lg:pb-0">
       <NetworkBackground isDetailView={Boolean(activeProject)} />
       <GdgCinematicTransition />
       <NetworkCinematicTransition />
@@ -201,15 +201,15 @@ export default function App() {
 
       <footer className="border-t border-[var(--line)] py-8 text-sm text-[var(--muted)]">
         <div className="mx-auto flex w-[min(1120px,calc(100%-32px))] flex-col justify-between gap-3 sm:flex-row sm:items-center">
-          <p>
+          <p className="text-xs sm:text-sm">
             © {new Date().getFullYear()} {PROFILE.name} · {PROFILE.school}
           </p>
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 sm:justify-end sm:gap-4">
             <span className="text-xs">{PROFILE.major}</span>
             <button
               type="button"
               onClick={() => setIsCommandOpen(true)}
-              className="m3-btn inline-flex items-center gap-1.5 rounded-full border border-[var(--line)] bg-[var(--surface)] px-3 py-1 text-xs font-semibold text-[var(--text)] hover:border-[var(--text)]"
+              className="m3-btn inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-[var(--line)] bg-[var(--surface)] px-3 py-1 text-xs font-semibold text-[var(--text)] hover:border-[var(--text)]"
             >
               <Command className="h-3 w-3 text-[var(--action)]" aria-hidden="true" />
               <span>Ctrl+K</span>

@@ -98,15 +98,15 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
   const nextProject = currentIdx < PROJECTS.length - 1 ? PROJECTS[currentIdx + 1] : null;
 
   return (
-    <main ref={mainRef} className="mx-auto w-[min(1040px,calc(100%-32px))] py-10 pb-24 sm:py-14">
+    <main ref={mainRef} className="mx-auto w-[min(1040px,calc(100%-32px))] py-8 pb-16 sm:py-14 sm:pb-24">
       {/* Top bar */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--line)] pb-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--line)] pb-5">
         <button
           type="button"
           onClick={onBack}
-          className="m3-btn inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--bg)] px-4 text-sm font-semibold text-[var(--text)] hover:border-[var(--text)] hover:bg-[var(--surface)]"
+          className="m3-btn inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--bg)] px-3.5 text-xs font-semibold text-[var(--text)] hover:border-[var(--text)] hover:bg-[var(--surface)] sm:px-4 sm:text-sm"
         >
-          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+          <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
           <span>Kembali ke Portofolio</span>
         </button>
 
@@ -114,10 +114,10 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
           href={project.liveUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="m3-btn inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[var(--action)] px-5 text-sm font-bold text-[var(--on-action)] no-underline hover:brightness-110"
+          className="m3-btn inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[var(--action)] px-4 text-xs font-bold text-[var(--on-action)] no-underline hover:brightness-110 sm:px-5 sm:text-sm"
         >
           <span>Buka Live Demo</span>
-          <ExternalLink className="h-4 w-4" aria-hidden="true" />
+          <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
         </a>
       </div>
 
@@ -177,7 +177,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
                     ? `Filter proyek lain dengan teknologi ${tech} (${otherMatchCount} proyek)`
                     : `Filter proyek lain dengan teknologi ${tech}`
                 }
-                className="m3-btn inline-flex min-h-[32px] items-center gap-1.5 rounded-lg border border-[var(--line)] bg-[var(--surface)] px-2.5 py-1 font-mono text-xs font-semibold text-[var(--text)] transition-colors hover:border-[var(--action)] hover:bg-[var(--surface-elevated)] hover:text-[var(--action)]"
+                className="m3-btn inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[var(--line)] bg-[var(--surface)] px-2.5 py-1 font-mono text-xs font-semibold text-[var(--text)] transition-colors hover:border-[var(--action)] hover:bg-[var(--surface-elevated)] hover:text-[var(--action)] sm:min-h-[32px]"
               >
                 <span>{tech}</span>
                 {otherMatchCount > 0 && (
@@ -426,7 +426,32 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
             belum selesai.
           </p>
 
-          <div className="mt-4 overflow-x-auto border-t border-b border-[var(--line)]">
+          {/* Mobile compact feature cards */}
+          <div className="mt-4 divide-y divide-[var(--line)] border-t border-b border-[var(--line)] sm:hidden">
+            {project.featureMatrix.map((row) => (
+              <div key={`m-${row.name}`} className="py-3">
+                <div className="flex items-start justify-between gap-2">
+                  <p className="text-sm font-semibold text-[var(--text)]">{row.name}</p>
+                  <span
+                    className={`shrink-0 font-mono text-xs font-bold ${
+                      row.status === 'Berjalan'
+                        ? 'text-[#188038] dark:text-[#81c995]'
+                        : row.status === 'Simulasi'
+                          ? 'text-[#1a73e8] dark:text-[#8ab4f8]'
+                          : row.status === 'Eksperimen'
+                            ? 'text-[#b06000] dark:text-[#fdd663]'
+                            : 'text-[var(--muted)]'
+                    }`}
+                  >
+                    {row.status}
+                  </span>
+                </div>
+                <p className="mt-1 text-xs leading-relaxed text-[var(--muted)]">{row.note}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-4 hidden overflow-x-auto border-t border-b border-[var(--line)] sm:block">
             <table className="w-full border-collapse text-left text-sm">
               <thead>
                 <tr className="border-b border-[var(--line)] text-xs font-bold text-[var(--text)]">
@@ -491,29 +516,29 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
       {/* Bottom Prev / Next Project Links */}
       <nav
         aria-label="Navigasi antar project"
-        className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--line)] pt-8"
+        className="mt-14 flex flex-col gap-3 border-t border-[var(--line)] pt-8 sm:flex-row sm:items-center sm:justify-between"
       >
         {prevProject ? (
           <button
             type="button"
             onClick={() => onSelectProject(prevProject.slug)}
-            className="m3-btn inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--bg)] px-4 text-sm font-semibold text-[var(--text)] hover:border-[var(--text)] hover:bg-[var(--surface)]"
+            className="m3-btn inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-[var(--line)] bg-[var(--bg)] px-4 text-sm font-semibold text-[var(--text)] hover:border-[var(--text)] hover:bg-[var(--surface)] sm:w-auto"
           >
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>{prevProject.title}</span>
           </button>
         ) : (
-          <div />
+          <div className="hidden sm:block" />
         )}
 
         {nextProject && (
           <button
             type="button"
             onClick={() => onSelectProject(nextProject.slug)}
-            className="m3-btn inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--bg)] px-4 text-sm font-semibold text-[var(--text)] hover:border-[var(--text)] hover:bg-[var(--surface)]"
+            className="m3-btn inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-[var(--line)] bg-[var(--bg)] px-4 text-sm font-semibold text-[var(--text)] hover:border-[var(--text)] hover:bg-[var(--surface)] sm:w-auto"
           >
             <span>{nextProject.title}</span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
           </button>
         )}
       </nav>

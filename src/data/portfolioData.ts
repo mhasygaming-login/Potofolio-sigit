@@ -21,7 +21,13 @@ export const NETWORK_BRAND_COLORS = [
   '#37DFFF',
 ] as const;
 
-export type NetworkDeviceId = 'client' | 'switch' | 'router' | 'server';
+export type NetworkDeviceId =
+  | 'internet'
+  | 'router'
+  | 'switch'
+  | 'client'
+  | 'server'
+  | 'ap';
 
 export interface NetworkDeviceSpec {
   id: NetworkDeviceId;
@@ -31,17 +37,31 @@ export interface NetworkDeviceSpec {
   protocolNote: string;
   description: string;
   accentHex: string;
+  vlanInfo?: string;
+  routingInfo?: string;
 }
 
 export const NETWORK_DEVICES: NetworkDeviceSpec[] = [
   {
-    id: 'client',
-    label: 'Client',
-    role: 'End Device / Browser',
-    ipAddress: '192.168.10.24',
-    protocolNote: 'DHCP · HTTP/HTTPS Request',
-    description: 'Perangkat yang meminta layanan atau resource dari server.',
+    id: 'internet',
+    label: 'Internet',
+    role: 'WAN / Public Network',
+    ipAddress: 'WAN Uplink',
+    protocolNote: 'Upstream · NAT External',
+    description: 'Jaringan eksternal (WAN) yang diteruskan melalui gateway Router MikroTik menuju jaringan lokal.',
     accentHex: '#37DFFF',
+    routingInfo: 'Terhubung melalui Gateway MikroTik (192.168.10.1)',
+  },
+  {
+    id: 'router',
+    label: 'Router MikroTik',
+    role: 'MikroTik / Gateway L3',
+    ipAddress: '192.168.10.1',
+    protocolNote: 'Routing · NAT · Firewall',
+    description: 'Menghubungkan beberapa jaringan dan menentukan jalur pengiriman paket data.',
+    accentHex: '#37DFFF',
+    vlanInfo: 'Gateway VLAN 10 & Segmen Server',
+    routingInfo: 'Merutekan trafik WAN ↔ LAN (192.168.10.x) dan Server (10.20.30.10)',
   },
   {
     id: 'switch',
@@ -51,15 +71,19 @@ export const NETWORK_DEVICES: NetworkDeviceSpec[] = [
     protocolNote: 'MAC Address Table · Switching',
     description: 'Menghubungkan perangkat dalam jaringan lokal menggunakan MAC Address.',
     accentHex: '#2685FF',
+    vlanInfo: 'VLAN 10 · Access',
+    routingInfo: 'Distribusi Layer 2 menuju Client, Server, dan Access Point',
   },
   {
-    id: 'router',
-    label: 'Router',
-    role: 'MikroTik / Gateway L3',
-    ipAddress: '192.168.10.1',
-    protocolNote: 'Routing · NAT · Firewall',
-    description: 'Menghubungkan beberapa jaringan dan menentukan jalur pengiriman paket data.',
+    id: 'client',
+    label: 'Client',
+    role: 'End Device / Browser',
+    ipAddress: '192.168.10.24',
+    protocolNote: 'DHCP · HTTP/HTTPS Request',
+    description: 'Perangkat yang meminta layanan atau resource dari server.',
     accentHex: '#37DFFF',
+    vlanInfo: 'VLAN 10 · Access',
+    routingInfo: 'Default Gateway: 192.168.10.1 (MikroTik Router)',
   },
   {
     id: 'server',
@@ -69,6 +93,18 @@ export const NETWORK_DEVICES: NetworkDeviceSpec[] = [
     protocolNote: 'Nginx · DNS · SSH Service',
     description: 'Menyediakan layanan, data, atau resource untuk perangkat client.',
     accentHex: '#36D982',
+    routingInfo: 'Subnet berbeda (10.20.30.10) — dirutekan via Gateway 192.168.10.1',
+  },
+  {
+    id: 'ap',
+    label: 'Access Point',
+    role: 'Wireless Distribution (WLAN)',
+    ipAddress: 'Bridge LAN',
+    protocolNote: '802.11 Wi-Fi · LAN Bridge',
+    description: 'Menyediakan akses jaringan nirkabel (Wi-Fi) yang terhubung ke Switch distribusi LAN.',
+    accentHex: '#2685FF',
+    vlanInfo: 'VLAN 10 · Access',
+    routingInfo: 'Bridge WLAN ke Switch · Gateway 192.168.10.1',
   },
 ];
 

@@ -358,24 +358,24 @@ export const ProjectCarousel: React.FC<ProjectCarouselProps> = ({
                   </p>
                 </div>
 
-                <div className="flex shrink-0 flex-wrap gap-2.5 lg:flex-col lg:items-stretch">
+                <div className="grid w-full grid-cols-2 gap-2.5 sm:flex sm:w-auto sm:shrink-0 sm:flex-wrap lg:flex-col lg:items-stretch">
                   <button
                     type="button"
                     onClick={() => onOpenDetail(project.slug)}
-                    className="m3-btn inline-flex min-h-[42px] items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[var(--action)] px-5 text-sm font-bold text-[var(--on-action)] hover:brightness-110"
+                    className="m3-btn inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[var(--action)] px-4 text-xs font-bold text-[var(--on-action)] hover:brightness-110 sm:min-h-[42px] sm:px-5 sm:text-sm"
                   >
                     <span>Studi Kasus</span>
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                   </button>
 
                   <a
                     href={project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="m3-btn inline-flex min-h-[42px] items-center justify-center gap-2 whitespace-nowrap rounded-full border border-[var(--line)] bg-[var(--bg)] px-5 text-sm font-bold text-[var(--text)] no-underline hover:border-[var(--text)] hover:bg-[var(--surface-elevated)]"
+                    className="m3-btn inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-full border border-[var(--line)] bg-[var(--bg)] px-4 text-xs font-bold text-[var(--text)] no-underline hover:border-[var(--text)] hover:bg-[var(--surface-elevated)] sm:min-h-[42px] sm:px-5 sm:text-sm"
                   >
                     <span>Live Demo</span>
-                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                    <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   </a>
                 </div>
               </div>
@@ -397,30 +397,33 @@ export const ProjectCarousel: React.FC<ProjectCarouselProps> = ({
 
       {/* Controls: Prev/Next arrows + Slide indicator + Segmented color bars */}
       {projects.length > 1 && (
-        <div className="mt-5 flex flex-wrap items-center gap-3">
-          <button
-            type="button"
-            onClick={() => snapToIndex(activeIndex - 1)}
-            disabled={activeIndex === 0}
-            aria-label="Project sebelumnya"
-            className="grid h-11 w-11 place-items-center rounded-full border border-[var(--line)] bg-[var(--bg)] text-[var(--text)] transition-colors hover:border-[var(--text)] disabled:cursor-not-allowed disabled:opacity-35"
-          >
-            <ChevronLeft className="h-5 w-5" aria-hidden="true" />
-          </button>
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => snapToIndex(activeIndex - 1)}
+              disabled={activeIndex === 0}
+              aria-label="Project sebelumnya"
+              className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-[var(--line)] bg-[var(--bg)] text-[var(--text)] transition-colors hover:border-[var(--text)] disabled:cursor-not-allowed disabled:opacity-35"
+            >
+              <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+            </button>
 
-          <button
-            type="button"
-            onClick={() => snapToIndex(activeIndex + 1)}
-            disabled={activeIndex === projects.length - 1}
-            aria-label="Project berikutnya"
-            className="grid h-11 w-11 place-items-center rounded-full border border-[var(--line)] bg-[var(--bg)] text-[var(--text)] transition-colors hover:border-[var(--text)] disabled:cursor-not-allowed disabled:opacity-35"
-          >
-            <ChevronRight className="h-5 w-5" aria-hidden="true" />
-          </button>
+            <button
+              type="button"
+              onClick={() => snapToIndex(activeIndex + 1)}
+              disabled={activeIndex === projects.length - 1}
+              aria-label="Project berikutnya"
+              className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-[var(--line)] bg-[var(--bg)] text-[var(--text)] transition-colors hover:border-[var(--text)] disabled:cursor-not-allowed disabled:opacity-35"
+            >
+              <ChevronRight className="h-5 w-5" aria-hidden="true" />
+            </button>
 
-          <span className="ml-1 font-mono text-xs font-semibold tabular-nums text-[var(--muted)]">
-            0{activeIndex + 1} / 0{projects.length} · Geser ke samping
-          </span>
+            <span className="ml-0.5 font-mono text-[11px] font-semibold tabular-nums text-[var(--muted)] sm:text-xs">
+              0{activeIndex + 1} / 0{projects.length}{' '}
+              <span className="hidden min-[380px]:inline">· Geser ke samping</span>
+            </span>
+          </div>
 
           <div className="ml-auto flex items-center gap-1.5">
             {projects.map((p, idx) => {
@@ -432,7 +435,7 @@ export const ProjectCarousel: React.FC<ProjectCarouselProps> = ({
                   onClick={() => snapToIndex(idx)}
                   aria-label={`Lihat ${p.title}`}
                   aria-current={active ? 'true' : undefined}
-                  className="grid h-9 w-10 place-items-center rounded-md sm:w-12"
+                  className="grid h-9 w-8 place-items-center rounded-md sm:w-12"
                 >
                   <span className="relative block h-1 w-full overflow-hidden rounded-full bg-[var(--line)]">
                     <motion.span

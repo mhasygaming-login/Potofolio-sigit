@@ -164,3 +164,48 @@ textarea:focus-visible,
     transform: none;
   }
 }
+
+/* Scoped glitch typography layers for Network Identity Panel (blue/cyan palette only) */
+.net-glitch-line {
+  position: relative;
+  display: block;
+  clip-path: var(--g-base-clip, inset(0 0 0 0));
+  transform: translate3d(var(--g-base-x, 0px), 0, 0);
+  will-change: transform, clip-path;
+}
+
+.net-glitch-line::before,
+.net-glitch-line::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  will-change: transform, clip-path, opacity;
+}
+
+.net-glitch-line::before {
+  color: #37dfff;
+  clip-path: var(--g-clip-1, inset(0 0 100% 0));
+  transform: translate3d(var(--g-x-1, 0px), 0, 0);
+  opacity: var(--g-o-1, 0);
+  text-shadow: -1px 0 rgba(55, 223, 255, 0.65);
+}
+
+.net-glitch-line::after {
+  color: #2685ff;
+  clip-path: var(--g-clip-2, inset(100% 0 0 0));
+  transform: translate3d(var(--g-x-2, 0px), 0, 0);
+  opacity: var(--g-o-2, 0);
+  text-shadow: 1px 0 rgba(38, 133, 255, 0.7);
+}
+
+.net-glitch-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 2px,
+    rgba(7, 17, 31, 0.42) 2px,
+    rgba(7, 17, 31, 0.42) 3px
+  );
+}
+

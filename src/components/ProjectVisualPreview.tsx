@@ -66,7 +66,7 @@ const SakukuPreview: React.FC<{ mode: 'card' | 'detail' }> = ({ mode }) => {
     <div className="grid grid-cols-1 divide-y divide-[var(--line)] lg:grid-cols-2 lg:divide-x lg:divide-y-0">
       {/* Left: Simulasi Alur Input -> LocalStorage -> Saldo */}
       <div className="pb-5 lg:pb-0 lg:pr-6">
-        <div className="flex items-baseline justify-between gap-2">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
           <div>
             <p className="text-xs font-medium text-[var(--muted)]">Simulasi Saldo Local-First</p>
             <p className="mt-0.5 text-xl font-extrabold tabular-nums text-[var(--text)]">
@@ -88,20 +88,20 @@ const SakukuPreview: React.FC<{ mode: 'card' | 'detail' }> = ({ mode }) => {
           />
         </div>
 
-        <form onSubmit={handleAdd} className="mt-4 flex flex-wrap gap-2">
+        <form onSubmit={handleAdd} className="mt-4 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
           <input
             type="text"
             value={label}
             onChange={(e) => setLabel(e.target.value)}
             placeholder="Catatan transaksi..."
             aria-label="Catatan transaksi"
-            className="min-w-[130px] flex-1 rounded-lg border border-[var(--line)] bg-[var(--bg)] px-2.5 py-1.5 text-xs text-[var(--text)]"
+            className="col-span-2 min-h-[38px] w-full min-w-0 rounded-lg border border-[var(--line)] bg-[var(--bg)] px-2.5 py-1.5 text-xs text-[var(--text)] sm:min-w-[130px] sm:flex-1"
           />
           <select
             value={category}
             onChange={(e) => setCategory(e.target.value as 'Makan' | 'Transport' | 'Pemasukan')}
             aria-label="Kategori transaksi"
-            className="rounded-lg border border-[var(--line)] bg-[var(--bg)] px-2 py-1.5 text-xs text-[var(--text)]"
+            className="min-h-[38px] w-full rounded-lg border border-[var(--line)] bg-[var(--bg)] px-2 py-1.5 text-xs text-[var(--text)] sm:w-auto"
           >
             <option value="Makan">Makan</option>
             <option value="Transport">Transport</option>
@@ -114,11 +114,11 @@ const SakukuPreview: React.FC<{ mode: 'card' | 'detail' }> = ({ mode }) => {
             value={amount}
             onChange={(e) => setAmount(e.target.value)}
             aria-label="Nominal transaksi"
-            className="w-24 rounded-lg border border-[var(--line)] bg-[var(--bg)] px-2 py-1.5 text-xs tabular-nums text-[var(--text)]"
+            className="min-h-[38px] w-full rounded-lg border border-[var(--line)] bg-[var(--bg)] px-2 py-1.5 text-xs tabular-nums text-[var(--text)] sm:w-24"
           />
           <button
             type="submit"
-            className="inline-flex items-center gap-1 whitespace-nowrap rounded-lg bg-[var(--action)] px-3 py-1.5 text-xs font-bold text-[var(--on-action)] hover:brightness-110"
+            className="col-span-2 inline-flex min-h-[40px] items-center justify-center gap-1 whitespace-nowrap rounded-lg bg-[var(--action)] px-3 py-1.5 text-xs font-bold text-[var(--on-action)] hover:brightness-110 sm:col-span-1 sm:min-h-[38px]"
           >
             <Plus className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Catat</span>
@@ -373,7 +373,7 @@ const GantthersPreview: React.FC = () => {
 
       <div className="flex flex-col justify-between pt-5 lg:pl-6 lg:pt-0">
         <div>
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="text-xs font-bold text-[var(--text)]">Simulasi Alur Booking Layanan</p>
             <span className="text-[11px] font-medium text-[var(--muted)]">Bisnis Fiktif</span>
           </div>
@@ -386,7 +386,7 @@ const GantthersPreview: React.FC = () => {
                 setSelectedService(e.target.value);
                 setBookedText(null);
               }}
-              className="mt-1.5 w-full rounded-lg border border-[var(--line)] bg-[var(--bg)] px-2.5 py-2 text-xs text-[var(--text)]"
+              className="mt-1.5 min-h-[40px] w-full rounded-lg border border-[var(--line)] bg-[var(--bg)] px-2.5 py-2 text-xs text-[var(--text)]"
             >
               <option value="Classic Haircut (Rp 45.000)">Classic Haircut — Rp 45.000</option>
               <option value="Haircut + Beard Trim (Rp 65.000)">Haircut + Beard Trim — Rp 65.000</option>
@@ -401,7 +401,7 @@ const GantthersPreview: React.FC = () => {
             onClick={() =>
               setBookedText(`Simulasi booking: ${selectedService} (tidak terhubung ke toko nyata).`)
             }
-            className="rounded-lg bg-[var(--action)] px-4 py-2 text-xs font-bold text-[var(--on-action)] hover:brightness-110"
+            className="min-h-[42px] w-full rounded-lg bg-[var(--action)] px-4 py-2 text-xs font-bold text-[var(--on-action)] hover:brightness-110 sm:min-h-[36px] sm:w-auto"
           >
             Uji Simulasi Booking
           </button>

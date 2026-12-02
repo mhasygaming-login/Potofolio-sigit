@@ -5,6 +5,8 @@ import { BRAND_COLORS, NETWORK_BRAND_COLORS, PROFILE } from '../data/portfolioDa
 import { useTheme } from '../context/ThemeContext';
 import { NetworkTopologyPanel } from './NetworkTopologyPanel';
 import { NetworkCoreEmblem } from './NetworkCoreEmblem';
+import { NetworkCoreBadgeSticker, SignalBeaconSticker } from './NetworkHeroStickers';
+import { NetworkIdentityPanel } from './NetworkIdentityPanel';
 
 interface HeroProps {
   onExploreProjects: () => void;
@@ -40,6 +42,8 @@ export const Hero: React.FC<HeroProps> = ({
   const [photoLoaded, setPhotoLoaded] = useState(false);
   const [photoError, setPhotoError] = useState(false);
   const [pointerOffset, setPointerOffset] = useState({ x: 0, y: 0 });
+  const [isBeaconNear, setIsBeaconNear] = useState(false);
+  const [isIdentityNear, setIsIdentityNear] = useState(false);
   const [confetti, setConfetti] = useState<ConfettiPiece[]>([]);
 
   // Draggable sticker offsets
@@ -55,6 +59,8 @@ export const Hero: React.FC<HeroProps> = ({
     origY: number;
   } | null>(null);
   const heroRef = useRef<HTMLElement>(null);
+  const beaconRef = useRef<HTMLDivElement>(null);
+  const identityPanelRef = useRef<HTMLDivElement>(null);
 
   // Calm opacity crossfade for focus lines
   useEffect(() => {
@@ -65,12 +71,21 @@ export const Hero: React.FC<HeroProps> = ({
     return () => window.clearInterval(interval);
   }, [shouldReduceMotion]);
 
-  // Ensure parallax resets immediately if reduced motion is enabled
+  // Ensure parallax and proximity states reset immediately if reduced motion or mode changes
   useEffect(() => {
     if (shouldReduceMotion) {
       setPointerOffset({ x: 0, y: 0 });
+      setIsBeaconNear(false);
+      setIsIdentityNear(false);
     }
   }, [shouldReduceMotion]);
+
+  useEffect(() => {
+    if (!isNetworkMode) {
+      setIsBeaconNear(false);
+      setIsIdentityNear(false);
+    }
+  }, [isNetworkMode]);
 
   const handleHeroPointerMove = (e: React.PointerEvent<HTMLElement>) => {
     if (
@@ -85,10 +100,33 @@ export const Hero: React.FC<HeroProps> = ({
     const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
     const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
     setPointerOffset({ x: nx, y: ny });
+
+    if (isNetworkMode) {
+      if (beaconRef.current) {
+        const bRect = beaconRef.current.getBoundingClientRect();
+        const dist = Math.hypot(
+          e.clientX - (bRect.left + bRect.width / 2),
+          e.clientY - (bRect.top + bRect.height / 2)
+        );
+        const near = dist < 120;
+        setIsBeaconNear((prev) => (prev === near ? prev : near));
+      }
+      if (identityPanelRef.current) {
+        const iRect = identityPanelRef.current.getBoundingClientRect();
+        const dist = Math.hypot(
+          e.clientX - (iRect.left + iRect.width / 2),
+          e.clientY - (iRect.top + iRect.height / 2)
+        );
+        const near = dist < 140;
+        setIsIdentityNear((prev) => (prev === near ? prev : near));
+      }
+    }
   };
 
   const handleHeroPointerLeave = () => {
     setPointerOffset({ x: 0, y: 0 });
+    setIsBeaconNear(false);
+    setIsIdentityNear(false);
   };
 
   const triggerConfetti = (e: React.MouseEvent<SVGSVGElement>) => {
@@ -152,7 +190,7 @@ export const Hero: React.FC<HeroProps> = ({
       ref={heroRef}
       onPointerMove={handleHeroPointerMove}
       onPointerLeave={handleHeroPointerLeave}
-      className="relative overflow-x-clip py-12 sm:py-16 lg:py-20"
+      className="relative overflow-x-clip py-10 sm:py-16 lg:py-20"
     >
       {/* Tekstur latar dot-grid halus */}
       <div aria-hidden="true" className="dot-grid-canvas pointer-events-none absolute inset-0 -z-10" />
@@ -178,7 +216,7 @@ export const Hero: React.FC<HeroProps> = ({
         </div>
       )}
 
-      <div className="mx-auto grid w-[min(1120px,calc(100%-32px))] grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
+      <div className="mx-auto grid w-[min(1120px,calc(100%-32px))] grid-cols-1 items-center gap-10 sm:gap-12 lg:grid-cols-12 lg:gap-10">
         {/* Left Column: Parallel Balanced Entrance, Name Leads Immediately */}
         <div className="lg:col-span-7">
           {/* Step 1 (70ms): Role kicker */}
@@ -202,7 +240,7 @@ export const Hero: React.FC<HeroProps> = ({
             animate={{ opacity: 1, y: 0 }}
             transition={fadeUpTransition(0)}
             aria-label={PROFILE.name}
-            className="text-5xl font-extrabold leading-[0.96] tracking-[-0.04em] text-[var(--text)] sm:text-6xl lg:text-[5.25rem]"
+            className="text-[clamp(2.35rem,11vw,3.5rem)] font-extrabold leading-[0.96] tracking-[-0.04em] text-[var(--text)] sm:text-6xl lg:text-[5.25rem]"
           >
             {NAME_LINES.map((line) => (
               <span key={line} className="block">
@@ -253,7 +291,7 @@ export const Hero: React.FC<HeroProps> = ({
             initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={fadeUpTransition(4)}
-            className="mt-8 flex flex-wrap items-center gap-3"
+            className="mt-8 flex flex-wrap items-center gap-2.5 sm:gap-3"
           >
             <a
               href="#project"
@@ -261,7 +299,7 @@ export const Hero: React.FC<HeroProps> = ({
                 e.preventDefault();
                 onExploreProjects();
               }}
-              className="m3-btn inline-flex min-h-[48px] items-center gap-2 whitespace-nowrap rounded-full bg-[var(--action)] px-6 text-sm font-bold text-[var(--on-action)] no-underline hover:brightness-110"
+              className="m3-btn inline-flex min-h-[46px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[var(--action)] px-6 text-sm font-bold text-[var(--on-action)] no-underline hover:brightness-110 sm:min-h-[48px] sm:w-auto"
             >
               <span>Lihat Studi Kasus Project</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -273,7 +311,7 @@ export const Hero: React.FC<HeroProps> = ({
                 e.preventDefault();
                 onContact();
               }}
-              className="m3-btn inline-flex min-h-[48px] items-center whitespace-nowrap rounded-full border border-[var(--line)] bg-[var(--bg)] px-6 text-sm font-bold text-[var(--text)] no-underline hover:border-[var(--text)] hover:bg-[var(--surface)]"
+              className="m3-btn inline-flex min-h-[46px] flex-1 items-center justify-center whitespace-nowrap rounded-full border border-[var(--line)] bg-[var(--bg)] px-5 text-sm font-bold text-[var(--text)] no-underline hover:border-[var(--text)] hover:bg-[var(--surface)] sm:min-h-[48px] sm:flex-none sm:px-6"
             >
               Hubungi Saya
             </a>
@@ -282,7 +320,7 @@ export const Hero: React.FC<HeroProps> = ({
               <button
                 type="button"
                 onClick={onOpenCommandPalette}
-                className="m3-btn inline-flex min-h-[48px] items-center gap-2 whitespace-nowrap rounded-full bg-[var(--surface-tonal)] px-4 text-xs font-bold text-[var(--surface-tonal-text)] hover:brightness-95"
+                className="m3-btn inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[var(--surface-tonal)] px-4 text-xs font-bold text-[var(--surface-tonal-text)] hover:brightness-95 sm:min-h-[48px] sm:flex-none"
               >
                 <Command className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Navigasi Cepat</span>
@@ -293,9 +331,9 @@ export const Hero: React.FC<HeroProps> = ({
         </div>
 
         {/* Right Column: Animates in Parallel with Left Column */}
-        <div className="lg:col-span-5">
+        <div className="pb-6 sm:pb-4 lg:col-span-5 lg:pb-0">
           <div className="relative mx-auto aspect-square w-full max-w-[380px] sm:max-w-[420px]">
-            {/* Draggable Sticker 1 (Spark) — step 3 (210ms) */}
+            {/* Draggable Sticker 1 (GDG Spark vs Network Core Badge) — step 3 (210ms) */}
             <motion.div
               aria-hidden="true"
               initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.94 }}
@@ -308,114 +346,141 @@ export const Hero: React.FC<HeroProps> = ({
                 onPointerMove={onStickerPointerMove}
                 onPointerUp={onStickerPointerUp}
                 onPointerCancel={onStickerPointerUp}
-                className="h-full w-full cursor-grab touch-none select-none drop-shadow-md active:cursor-grabbing"
+                className="h-full w-full cursor-grab touch-none select-none active:cursor-grabbing"
                 style={{
-                  transform: `translate(${stickerOffsets.s1.x}px, ${stickerOffsets.s1.y}px) rotate(8deg)`,
+                  transform: `translate(${stickerOffsets.s1.x}px, ${stickerOffsets.s1.y}px)${
+                    isNetworkMode ? '' : ' rotate(8deg)'
+                  }`,
                 }}
               >
-                <svg viewBox="0 0 100 100" className="h-full w-full">
-                  <path
-                    d="M50 6C54 34 66 46 94 50 66 54 54 66 50 94 46 66 34 54 6 50 34 46 46 34 50 6Z"
-                    fill={isNetworkMode ? '#37DFFF' : '#fbbc04'}
-                    paintOrder="stroke"
-                    stroke={isNetworkMode ? '#0B1728' : '#fff'}
-                    strokeLinejoin="round"
-                    strokeWidth="10"
+                {isNetworkMode ? (
+                  <NetworkCoreBadgeSticker
+                    pointerOffset={pointerOffset}
+                    shouldReduceMotion={shouldReduceMotion}
                   />
-                </svg>
+                ) : (
+                  <svg viewBox="0 0 100 100" className="h-full w-full drop-shadow-md">
+                    <path
+                      d="M50 6C54 34 66 46 94 50 66 54 54 66 50 94 46 66 34 54 6 50 34 46 46 34 50 6Z"
+                      fill="#fbbc04"
+                      paintOrder="stroke"
+                      stroke="#fff"
+                      strokeLinejoin="round"
+                      strokeWidth="10"
+                    />
+                  </svg>
+                )}
               </div>
             </motion.div>
 
-            {/* Draggable Sticker 2 (Wave Badge) — step 4 (280ms) */}
+            {/* Draggable Sticker 2 (GDG Wave Badge vs Network Signal Beacon) — step 4 (280ms) */}
             <motion.div
               aria-hidden="true"
               initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.94 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={fadeUpTransition(4)}
-              className="absolute -right-2 top-[34%] z-20 h-14 w-14"
+              className="absolute right-0 top-[34%] z-20 h-14 w-14 sm:-right-2"
             >
               <div
+                ref={beaconRef}
                 onPointerDown={(e) => onStickerPointerDown('s2', e)}
                 onPointerMove={onStickerPointerMove}
                 onPointerUp={onStickerPointerUp}
                 onPointerCancel={onStickerPointerUp}
-                className="h-full w-full cursor-grab touch-none select-none drop-shadow-md active:cursor-grabbing"
+                onPointerEnter={() => {
+                  if (isNetworkMode && !shouldReduceMotion) setIsBeaconNear(true);
+                }}
+                onPointerLeave={() => {
+                  if (isNetworkMode) setIsBeaconNear(false);
+                }}
+                className="h-full w-full cursor-grab touch-none select-none active:cursor-grabbing"
                 style={{
-                  transform: `translate(${stickerOffsets.s2.x}px, ${stickerOffsets.s2.y}px) rotate(-6deg)`,
+                  transform: `translate(${stickerOffsets.s2.x}px, ${stickerOffsets.s2.y}px)${
+                    isNetworkMode ? '' : ' rotate(-6deg)'
+                  }`,
                 }}
               >
-                <svg viewBox="0 0 100 100" className="h-full w-full">
-                  <circle
-                    cx="50"
-                    cy="50"
-                    r="42"
-                    fill={isNetworkMode ? '#2685FF' : '#4285f4'}
-                    paintOrder="stroke"
-                    stroke={isNetworkMode ? '#0B1728' : '#fff'}
-                    strokeWidth="10"
+                {isNetworkMode ? (
+                  <SignalBeaconSticker
+                    isNear={isBeaconNear}
+                    shouldReduceMotion={shouldReduceMotion}
                   />
-                  <path
-                    d="M26 56c6-8 12 8 18 0s12-8 18 0 8 4 12 0"
-                    fill="none"
-                    stroke="#fff"
-                    strokeLinecap="round"
-                    strokeWidth="6"
-                  />
-                </svg>
+                ) : (
+                  <svg viewBox="0 0 100 100" className="h-full w-full drop-shadow-md">
+                    <circle
+                      cx="50"
+                      cy="50"
+                      r="42"
+                      fill="#4285f4"
+                      paintOrder="stroke"
+                      stroke="#fff"
+                      strokeWidth="10"
+                    />
+                    <path
+                      d="M26 56c6-8 12 8 18 0s12-8 18 0 8 4 12 0"
+                      fill="none"
+                      stroke="#fff"
+                      strokeLinecap="round"
+                      strokeWidth="6"
+                    />
+                  </svg>
+                )}
               </div>
             </motion.div>
 
-            {/* SMK Madinatul Quran TKJ Name Tag — step 2 (140ms): subtle entrance rotation without affecting layout */}
-            <motion.div
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 10, rotate: 0 }}
-              animate={{ opacity: 1, y: 0, rotate: -5 }}
-              transition={fadeUpTransition(2)}
-              style={{ transformOrigin: '50% 0%' }}
-              className={`theme-surface-transition pointer-events-none absolute -bottom-5 -left-2 z-20 w-[164px] overflow-hidden rounded-2xl shadow-lg ring-1 sm:w-[178px] ${
-                isNetworkMode
-                  ? 'bg-[#0B1728] text-[#EAF4FF] ring-[#37DFFF]/30'
-                  : 'bg-white text-[#202124] ring-black/10'
-              }`}
-            >
-              <div
-                className={`relative px-3 pb-2.5 pt-5 text-center text-xs font-bold leading-tight text-white ${
-                  isNetworkMode ? 'bg-[#102238] border-b border-[#37DFFF]/25' : 'bg-[#1a73e8]'
-                }`}
-              >
-                <span className="absolute left-1/2 top-2 h-1.5 w-8 -translate-x-1/2 rounded-full bg-black/25" />
-                {PROFILE.school}
-              </div>
-              <div className="px-3.5 pb-3 pt-3">
-                <p className="text-base font-extrabold leading-tight tracking-tight">
-                  Sigit Hasyim
-                  <br />
-                  Nasution
-                </p>
-                <p
-                  className={`mt-1.5 text-[11px] font-medium leading-snug ${
-                    isNetworkMode ? 'text-[#9BAFC4]' : 'text-[#5f6368]'
-                  }`}
+            {/* Identity Card: Original GDG Bogor Name Tag vs Network Mode Terminal Identity Panel */}
+            <AnimatePresence mode="wait" initial={false}>
+              {isNetworkMode ? (
+                <NetworkIdentityPanel
+                  key="network-identity-panel"
+                  panelRef={identityPanelRef}
+                  isNear={isIdentityNear}
+                  shouldReduceMotion={shouldReduceMotion}
+                  fadeTransition={fadeUpTransition(2)}
+                />
+              ) : (
+                <motion.div
+                  key="gdg-identity-card"
+                  initial={shouldReduceMotion ? false : { opacity: 0, y: 10, rotate: 0 }}
+                  animate={{ opacity: 1, y: 0, rotate: -5 }}
+                  exit={shouldReduceMotion ? undefined : { opacity: 0, y: 8 }}
+                  transition={fadeUpTransition(2)}
+                  style={{ transformOrigin: '50% 0%' }}
+                  className="theme-surface-transition pointer-events-none absolute -bottom-5 left-0 z-20 w-[160px] overflow-hidden rounded-2xl bg-white text-[#202124] shadow-lg ring-1 ring-black/10 sm:-left-2 sm:w-[178px]"
                 >
-                  Teknik Komputer &amp; Jaringan
-                </p>
-                <div aria-hidden="true" className="mt-2.5 flex gap-1.5">
-                  {activePalette.map((c, idx) => (
-                    <span
-                      key={`${idx}-${c}`}
-                      className="h-2 w-2 rounded-full transition-colors duration-300"
-                      style={{ backgroundColor: c }}
-                    />
-                  ))}
-                </div>
-              </div>
-            </motion.div>
+                  <div className="relative bg-[#1a73e8] px-3 pb-2.5 pt-5 text-center text-xs font-bold leading-tight text-white">
+                    <span className="absolute left-1/2 top-2 h-1.5 w-8 -translate-x-1/2 rounded-full bg-black/25" />
+                    {PROFILE.school}
+                  </div>
+                  <div className="px-3.5 pb-3 pt-3">
+                    <p className="text-base font-extrabold leading-tight tracking-tight">
+                      Sigit Hasyim
+                      <br />
+                      Nasution
+                    </p>
+                    <p className="mt-1.5 text-[11px] font-medium leading-snug text-[#5f6368]">
+                      Teknik Komputer &amp; Jaringan
+                    </p>
+                    <div aria-hidden="true" className="mt-2.5 flex gap-1.5">
+                      {BRAND_COLORS.map((c, idx) => (
+                        <span
+                          key={`${idx}-${c}`}
+                          className="h-2 w-2 rounded-full transition-colors duration-300"
+                          style={{ backgroundColor: c }}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
 
             {/* Decorative Emblem: GDG Bogor < > Chevrons vs Network Mode Network Core */}
             <AnimatePresence mode="wait" initial={false}>
               {isNetworkMode ? (
                 <NetworkCoreEmblem
                   key="network-core-emblem"
-                  className="absolute -left-3 top-[15%] z-20 h-[68px] w-[68px] sm:-left-2 sm:h-[76px] sm:w-[76px]"
+                  className="absolute left-0 top-[15%] z-20 h-[66px] w-[66px] sm:-left-2 sm:h-[76px] sm:w-[76px]"
                 />
               ) : (
                 <motion.svg

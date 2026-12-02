@@ -88,13 +88,13 @@ export const ModeSwitcher: React.FC<ModeSwitcherProps> = ({ variant = 'desktop' 
           aria-haspopup="menu"
           aria-controls={menuId}
           aria-label={`Pilih mode tampilan, saat ini ${activeOption.label}`}
-          className={`flex w-full flex-col items-center justify-center gap-0.5 rounded-lg py-1 text-[11px] transition-colors ${
+          className={`flex min-h-[44px] w-full min-w-0 flex-col items-center justify-center gap-0.5 rounded-lg px-0.5 py-1 text-[10px] transition-colors sm:text-[11px] ${
             isOpen || mode === 'network'
               ? 'font-bold text-[var(--action)]'
               : 'font-medium text-[var(--muted)] hover:text-[var(--text)]'
           }`}
         >
-          <ActiveIcon className="h-4 w-4" aria-hidden="true" />
+          <ActiveIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
           <span className="whitespace-nowrap">Mode</span>
         </button>
       ) : (
@@ -140,7 +140,9 @@ export const ModeSwitcher: React.FC<ModeSwitcherProps> = ({ variant = 'desktop' 
               shouldReduceMotion ? { duration: 0 } : { duration: 0.18, ease: [0.16, 1, 0.3, 1] }
             }
             className={`z-50 w-[268px] max-w-[calc(100vw-24px)] overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--surface-elevated)] p-1.5 shadow-xl ${
-              isMobile ? 'fixed bottom-[64px] right-3' : 'absolute right-0 top-full mt-2'
+              isMobile
+                ? 'fixed bottom-[calc(64px+env(safe-area-inset-bottom))] right-3'
+                : 'absolute right-0 top-full mt-2'
             }`}
           >
             <p className="px-2.5 pb-1.5 pt-1 text-[11px] font-bold text-[var(--muted)]">

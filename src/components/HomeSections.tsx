@@ -162,7 +162,7 @@ export const HomeSections: React.FC<HomeSectionsProps> = ({
 
           {/* Tools & Platform */}
           <div className="mt-10 border-t border-[var(--line)] pt-6">
-            <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+            <div className="grid grid-cols-1 gap-3 min-[380px]:grid-cols-2 sm:grid-cols-4 sm:gap-4">
               {TOOLS_AND_PLATFORMS.map((tool, idx) => (
                 <motion.div
                   key={tool.name}
@@ -210,7 +210,7 @@ export const HomeSections: React.FC<HomeSectionsProps> = ({
               data-gsap-fade
               role="group"
               aria-label="Filter kategori project"
-              className="inline-flex shrink-0 self-start rounded-xl border border-[var(--line)] bg-[var(--surface)] p-1"
+              className="grid w-full grid-cols-3 rounded-xl border border-[var(--line)] bg-[var(--surface)] p-1 sm:inline-flex sm:w-auto sm:shrink-0 sm:self-start"
             >
               {[
                 { key: 'utama' as const, label: 'Utama (3)' },
@@ -224,7 +224,7 @@ export const HomeSections: React.FC<HomeSectionsProps> = ({
                     type="button"
                     onClick={() => onChangeFilter(tab.key)}
                     aria-pressed={isActive}
-                    className={`whitespace-nowrap shrink-0 rounded-lg px-3.5 py-2 text-xs font-bold transition-colors ${
+                    className={`min-h-[38px] whitespace-nowrap rounded-lg px-2 py-2 text-center text-[11px] font-bold transition-colors sm:min-h-0 sm:shrink-0 sm:px-3.5 sm:text-xs ${
                       isActive
                         ? 'bg-[var(--bg)] text-[var(--text)] shadow-sm'
                         : 'text-[var(--muted)] hover:text-[var(--text)]'
@@ -336,7 +336,7 @@ export const HomeSections: React.FC<HomeSectionsProps> = ({
               transition={
                 shouldReduceMotion ? { duration: 0 } : { duration: 0.95, ease: [0.16, 1, 0.3, 1] }
               }
-              className="grid grid-cols-1 items-center gap-8 rounded-3xl border border-[var(--line)] bg-[var(--surface)] p-6 transition-[border-color,box-shadow] duration-200 hover:border-[var(--action)]/45 hover:shadow-md sm:p-8 lg:grid-cols-12"
+              className="grid grid-cols-1 items-center gap-6 rounded-3xl border border-[var(--line)] bg-[var(--surface)] p-5 transition-[border-color,box-shadow] duration-200 hover:border-[var(--action)]/45 hover:shadow-md sm:gap-8 sm:p-8 lg:grid-cols-12"
             >
               <div className="lg:col-span-5">
                 <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-[var(--muted)]">
@@ -441,7 +441,7 @@ export const HomeSections: React.FC<HomeSectionsProps> = ({
                   ? { duration: 0 }
                   : { duration: 0.95, delay: 0.1, ease: [0.16, 1, 0.3, 1] }
               }
-              className="grid grid-cols-1 items-center gap-8 rounded-3xl border border-[var(--line)] bg-[var(--surface)] p-6 transition-[border-color,box-shadow] duration-200 hover:border-[var(--action)]/45 hover:shadow-md sm:p-8 lg:grid-cols-12"
+              className="grid grid-cols-1 items-center gap-6 rounded-3xl border border-[var(--line)] bg-[var(--surface)] p-5 transition-[border-color,box-shadow] duration-200 hover:border-[var(--action)]/45 hover:shadow-md sm:gap-8 sm:p-8 lg:grid-cols-12"
             >
               <div className="lg:col-span-5">
                 <div className="flex items-center gap-2.5 text-xs font-medium text-[var(--muted)]">
@@ -543,40 +543,40 @@ export const HomeSections: React.FC<HomeSectionsProps> = ({
             </p>
           </div>
 
-          <div className="flex flex-col justify-center gap-6 md:col-span-7 md:border-l md:border-[var(--line)] md:pl-10">
+          <div className="flex flex-col justify-center gap-6 border-t border-[var(--line)] pt-8 md:col-span-7 md:border-t-0 md:border-l md:pl-10 md:pt-0">
             <div
               data-gsap-fade
               className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--line)] pb-6"
             >
-              <div>
+              <div className="min-w-0">
                 <p className="text-xs font-semibold text-[var(--muted)]">Email Aktif</p>
-                <p className="mt-1 font-mono text-base font-bold text-[var(--text)]">
+                <p className="mt-1 break-all font-mono text-sm font-bold text-[var(--text)] sm:break-normal sm:text-base">
                   {PROFILE.email}
                 </p>
               </div>
 
-              <div className="flex flex-wrap gap-2.5">
+              <div className="flex w-full flex-wrap gap-2.5 sm:w-auto">
                 <a
                   href={`mailto:${PROFILE.email}`}
-                  className="m3-btn inline-flex min-h-[42px] items-center gap-2 whitespace-nowrap rounded-full bg-[var(--action)] px-4 text-xs font-bold text-[var(--on-action)] no-underline hover:brightness-110 sm:text-sm"
+                  className="m3-btn inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[var(--action)] px-4 text-xs font-bold text-[var(--on-action)] no-underline hover:brightness-110 sm:min-h-[42px] sm:flex-none sm:text-sm"
                 >
-                  <Mail className="h-4 w-4" aria-hidden="true" />
+                  <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>Kirim Email</span>
                 </a>
 
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="m3-btn inline-flex min-h-[42px] items-center gap-2 whitespace-nowrap rounded-full border border-[var(--line)] bg-[var(--surface)] px-4 text-xs font-bold text-[var(--text)] hover:border-[var(--text)] sm:text-sm"
+                  className="m3-btn inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-[var(--line)] bg-[var(--surface)] px-4 text-xs font-bold text-[var(--text)] hover:border-[var(--text)] sm:min-h-[42px] sm:flex-none sm:text-sm"
                 >
                   {copiedEmail ? (
                     <>
-                      <Check className="h-4 w-4 text-[#34a853]" aria-hidden="true" />
+                      <Check className="h-4 w-4 shrink-0 text-[#34a853]" aria-hidden="true" />
                       <span>Tersalin</span>
                     </>
                   ) : (
                     <>
-                      <Copy className="h-4 w-4" aria-hidden="true" />
+                      <Copy className="h-4 w-4 shrink-0" aria-hidden="true" />
                       <span>Salin</span>
                     </>
                   )}
@@ -585,9 +585,9 @@ export const HomeSections: React.FC<HomeSectionsProps> = ({
             </div>
 
             <div data-gsap-fade className="flex flex-wrap items-center justify-between gap-4">
-              <div>
+              <div className="min-w-0">
                 <p className="text-xs font-semibold text-[var(--muted)]">Instagram</p>
-                <p className="mt-1 font-mono text-base font-bold text-[var(--text)]">
+                <p className="mt-1 font-mono text-sm font-bold text-[var(--text)] sm:text-base">
                   {PROFILE.instagram.handle}
                 </p>
               </div>
@@ -596,9 +596,9 @@ export const HomeSections: React.FC<HomeSectionsProps> = ({
                 href={PROFILE.instagram.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="m3-btn inline-flex min-h-[42px] items-center gap-2 whitespace-nowrap rounded-full border border-[var(--line)] bg-[var(--surface)] px-4 text-xs font-bold text-[var(--text)] no-underline hover:border-[var(--text)] sm:text-sm"
+                className="m3-btn inline-flex min-h-[44px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-full border border-[var(--line)] bg-[var(--surface)] px-4 text-xs font-bold text-[var(--text)] no-underline hover:border-[var(--text)] sm:min-h-[42px] sm:w-auto sm:text-sm"
               >
-                <Instagram className="h-4 w-4 text-[#ea4335]" aria-hidden="true" />
+                <Instagram className="h-4 w-4 shrink-0 text-[#ea4335]" aria-hidden="true" />
                 <span>Buka Instagram</span>
               </a>
             </div>
