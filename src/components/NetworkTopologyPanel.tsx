@@ -1062,6 +1062,7 @@ export const NetworkTopologyPanel: React.FC = () => {
 
   return (
     <motion.div
+      id="network-lab"
       initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
       animate={{ opacity: 1, y: 0 }}
       exit={shouldReduceMotion ? undefined : { opacity: 0, y: 12 }}
@@ -1087,6 +1088,10 @@ export const NetworkTopologyPanel: React.FC = () => {
               : labTab === 'protocols'
                 ? 'Pelajari cara kerja DHCP, DNS, TCP Three-Way Handshake, dan NAT Translation secara interaktif.'
                 : 'Pantau status link port ether1–ether5, LED aktivitas, dan grafik simulasi trafik RX/TX.'}
+          </p>
+          <p role="note" className="mt-1 text-[11px] leading-relaxed text-[var(--muted)] sm:text-xs">
+            Simulasi edukatif: alamat IP dan konfigurasi di sini adalah skenario contoh, bukan
+            dokumentasi jaringan fisik atau hasil pengujian lapangan.
           </p>
         </div>
 

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import {
   Award,
+  AlertCircle,
   Check,
   Copy,
   ExternalLink,
@@ -9,7 +10,9 @@ import {
   Layers,
   Mail,
   Network,
-  Palette,
+  Router,
+  Server,
+  ArrowRight,
   X,
 } from 'lucide-react';
 import {
@@ -28,6 +31,7 @@ import { useTheme } from '../context/ThemeContext';
 import { SectionHeading } from './SectionHeading';
 import { TkjIdentityCard } from './TkjIdentityCard';
 import { ProjectCarousel } from './ProjectCarousel';
+import { copyTextToClipboard } from '../utils/copyTextToClipboard';
 
 const NETWORK_ACCENT_HEX_MAP: Record<AccentColor, string> = {
   blue: '#2685FF',
@@ -45,6 +49,7 @@ interface HomeSectionsProps {
   visibleProjects: ProjectItem[];
   onOpenProjectDetail: (slug: string) => void;
   onOpenLightbox: (media: LightboxMedia) => void;
+  onOpenNetworkLab: () => void;
 }
 
 export const HomeSections: React.FC<HomeSectionsProps> = ({
@@ -56,20 +61,17 @@ export const HomeSections: React.FC<HomeSectionsProps> = ({
   visibleProjects,
   onOpenProjectDetail,
   onOpenLightbox,
+  onOpenNetworkLab,
 }) => {
   const { isNetworkMode } = useTheme();
-  const [copiedEmail, setCopiedEmail] = useState(false);
+  const [emailCopyStatus, setEmailCopyStatus] = useState<'idle' | 'success' | 'error'>('idle');
   const shouldReduceMotion = Boolean(useReducedMotion());
   const accentMap = isNetworkMode ? NETWORK_ACCENT_HEX_MAP : ACCENT_HEX_MAP;
 
   const handleCopyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(PROFILE.email);
-      setCopiedEmail(true);
-      window.setTimeout(() => setCopiedEmail(false), 2000);
-    } catch {
-      setCopiedEmail(false);
-    }
+    const copied = await copyTextToClipboard(PROFILE.email);
+    setEmailCopyStatus(copied ? 'success' : 'error');
+    window.setTimeout(() => setEmailCopyStatus('idle'), 2500);
   };
 
   return (
@@ -85,16 +87,13 @@ export const HomeSections: React.FC<HomeSectionsProps> = ({
             </div>
 
             <div className="space-y-4 md:col-span-7">
-              {PROFILE.aboutParagraphs.map((paragraph, idx) => (
-                <p
-                  key={idx}
-                  data-gsap-fade
-                  className={`max-w-[65ch] text-base leading-relaxed sm:text-lg ${
-                    idx === 0 ? 'font-medium text-[var(--text)]' : 'text-[var(--muted)]'
-                  }`}
-                >
-                  {paragraph}
-                </p>
+              {PROFILE.aboutSections.map((section) => (
+                <article key={section.heading} data-gsap-fade>
+                  <h3 className="text-base font-bold text-[var(--text)]">{section.heading}</h3>
+                  <p className="mt-1 max-w-[65ch] text-sm leading-relaxed text-[var(--muted)] sm:text-base">
+                    {section.text}
+                  </p>
+                </article>
               ))}
             </div>
           </div>
@@ -106,14 +105,16 @@ export const HomeSections: React.FC<HomeSectionsProps> = ({
         <div className="mx-auto w-[min(1120px,calc(100%-32px))]">
           <SectionHeading title="Keahlian" color={accentMap.red} sectionKey="keahlian" />
 
-          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
+          <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4">
             {SKILL_GROUPS.map((group, idx) => {
               const Icon =
-                group.id === 'tkj-network'
+                group.id === 'networking'
                   ? Network
-                  : group.id === 'ui-ux'
-                    ? Palette
-                    : Layers;
+                  : group.id === 'network-devices'
+                    ? Router
+                    : group.id === 'operating-systems'
+                      ? Server
+                      : Layers;
 
               return (
                 <motion.article
@@ -201,8 +202,8 @@ export const HomeSections: React.FC<HomeSectionsProps> = ({
                 sectionKey="project"
               />
               <p data-gsap-fade className="max-w-[54ch] text-sm text-[var(--muted)] sm:text-base">
-                Kumpulan website latihan yang saya rancang terlebih dahulu di Figma lalu saya bangun
-                sebagai sarana belajar di luar materi jaringan.
+                Mulai dari Network Lab edukatif yang interaktif, lalu jelajahi proyek web dan game
+                latihan yang tetap menjadi bagian dari perjalanan belajar saya.
               </p>
             </div>
 
@@ -236,6 +237,113 @@ export const HomeSections: React.FC<HomeSectionsProps> = ({
               })}
             </div>
           </div>
+
+          <motion.article
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 28 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.18 }}
+            transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.65 }}
+            aria-labelledby="network-lab-feature-title"
+            className="mt-8 grid gap-6 rounded-3xl border border-[var(--action)]/40 bg-[var(--surface)]/95 p-5 shadow-sm sm:p-7 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-center"
+          >
+            <div className="min-w-0">
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--action)]">
+                Simulasi interaktif · Network Mode
+              </p>
+              <h3
+                id="network-lab-feature-title"
+                className="mt-2 text-xl font-extrabold tracking-tight text-[var(--text)] sm:text-2xl"
+              >
+                Network Lab: Topologi &amp; Alur Protokol
+              </h3>
+              <p className="mt-2 max-w-[68ch] text-sm leading-relaxed text-[var(--muted)] sm:text-base">
+                Jelajahi peran perangkat jaringan, jalur paket, serta konsep DHCP, DNS, TCP, dan NAT
+                melalui simulasi yang sudah tersedia di Network Mode.
+              </p>
+              <div className="mt-4 flex flex-wrap gap-2" aria-label="Topik dalam simulasi">
+                {['MikroTik Gateway', 'VLAN 10', 'DHCP · DNS · NAT', 'Debian 12', 'CLI read-only'].map(
+                  (topic) => (
+                    <span
+                      key={topic}
+                      className="rounded-full border border-[var(--line)] bg-[var(--bg)] px-3 py-1 text-xs font-medium text-[var(--muted)]"
+                    >
+                      {topic}
+                    </span>
+                  )
+                )}
+              </div>
+              <p className="mt-4 text-xs leading-relaxed text-[var(--muted)]">
+                Alamat IP dan konfigurasi pada lab adalah skenario edukatif, bukan dokumentasi
+                jaringan fisik atau hasil pengujian lapangan.
+              </p>
+            </div>
+
+            <div className="w-full lg:max-w-[320px]">
+              <figure>
+                <svg
+                  viewBox="0 0 360 176"
+                  role="img"
+                  aria-labelledby="network-lab-diagram-title network-lab-diagram-description"
+                  className="h-auto w-full"
+                >
+                  <title id="network-lab-diagram-title">Skema topologi Network Lab</title>
+                  <desc id="network-lab-diagram-description">
+                    Simulasi alur dari WAN ke router MikroTik dan switch, lalu ke client, server,
+                    serta access point.
+                  </desc>
+                  <g
+                    fill="none"
+                    stroke="var(--action)"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeOpacity=".65"
+                    strokeWidth="2"
+                  >
+                    <path d="M180 32v15M180 75v15M180 118v8H58v11M180 126v11M180 126h122v11" />
+                  </g>
+                  <g
+                    fill="var(--surface)"
+                    stroke="var(--action)"
+                    strokeWidth="1.5"
+                  >
+                    <rect x="143" y="4" width="74" height="28" rx="8" />
+                    <rect x="130" y="47" width="100" height="28" rx="8" />
+                    <rect x="142" y="90" width="76" height="28" rx="8" />
+                    <rect x="12" y="137" width="92" height="27" rx="8" />
+                    <rect x="134" y="137" width="92" height="27" rx="8" />
+                    <rect x="256" y="137" width="92" height="27" rx="8" />
+                  </g>
+                  <g
+                    fill="var(--text)"
+                    fontFamily="sans-serif"
+                    fontSize="12"
+                    fontWeight="700"
+                    textAnchor="middle"
+                  >
+                    <text x="180" y="22">WAN</text>
+                    <text x="180" y="65">MikroTik</text>
+                    <text x="180" y="108">Switch</text>
+                    <text x="58" y="154">Client</text>
+                    <text x="180" y="154">Server</text>
+                    <text x="302" y="154">Access Point</text>
+                  </g>
+                </svg>
+                <figcaption className="mt-1 text-center text-[11px] text-[var(--muted)]">
+                  Skema topologi pada simulasi edukatif
+                </figcaption>
+              </figure>
+
+              <button
+                type="button"
+                onClick={onOpenNetworkLab}
+                className="m3-btn mt-4 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[var(--action)] px-5 text-sm font-bold text-[var(--on-action)] transition-colors hover:bg-[var(--action-hover)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--action)]"
+              >
+                <Network className="h-4 w-4" aria-hidden="true" />
+                <span>Buka Network Lab</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
+          </motion.article>
 
           {techFilter && (
             <div
@@ -569,10 +677,15 @@ export const HomeSections: React.FC<HomeSectionsProps> = ({
                   onClick={handleCopyEmail}
                   className="m3-btn inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-[var(--line)] bg-[var(--surface)] px-4 text-xs font-bold text-[var(--text)] hover:border-[var(--text)] sm:min-h-[42px] sm:flex-none sm:text-sm"
                 >
-                  {copiedEmail ? (
+                  {emailCopyStatus === 'success' ? (
                     <>
                       <Check className="h-4 w-4 shrink-0 text-[#34a853]" aria-hidden="true" />
                       <span>Tersalin</span>
+                    </>
+                  ) : emailCopyStatus === 'error' ? (
+                    <>
+                      <AlertCircle className="h-4 w-4 shrink-0 text-[#ea4335]" aria-hidden="true" />
+                      <span>Gagal menyalin</span>
                     </>
                   ) : (
                     <>
@@ -581,6 +694,13 @@ export const HomeSections: React.FC<HomeSectionsProps> = ({
                     </>
                   )}
                 </button>
+                <span className="sr-only" role="status" aria-live="polite">
+                  {emailCopyStatus === 'success'
+                    ? 'Alamat email berhasil disalin.'
+                    : emailCopyStatus === 'error'
+                      ? 'Email tidak dapat disalin. Silakan salin alamat secara manual.'
+                      : ''}
+                </span>
               </div>
             </div>
 

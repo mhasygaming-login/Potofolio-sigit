@@ -207,20 +207,29 @@ export const PROFILE = {
   shortMark: 'SH',
   school: 'SMK Madinatul Quran',
   major: 'Teknik Komputer dan Jaringan (TKJ)',
-  headlineRole: 'Siswa TKJ (Teknik Komputer & Jaringan)',
-  supportingRole: 'Hobi Desain UI/UX (Figma) & Pembuatan Website',
+  headlineRole: 'TKJ Student',
+  supportingRole: 'Networking Enthusiast',
   heroSummary:
-    'Pelajar SMK Madinatul Quran jurusan Teknik Komputer dan Jaringan (TKJ) yang terbiasa mengonfigurasi jaringan di MikroTik, Cisco Packet Tracer, dan Linux Debian 12. Di luar materi jaringan, saya senang mendesain tampilan di Figma lalu mengembangkannya menjadi website.',
+    'Saya sedang membangun fondasi computer networking melalui pembelajaran konfigurasi dasar MikroTik, IP addressing dan subnetting di Cisco Packet Tracer, serta administrasi Linux Debian 12.',
   focusLines: [
-    'konfigurasi router dan jaringan di MikroTik',
-    'simulasi topologi jaringan di Cisco Packet Tracer',
-    'administrasi server dasar di Linux Debian 12',
-    'desain antarmuka di Figma sebelum membuat website',
+    'IP addressing dan subnetting · Cisco Packet Tracer',
+    'DHCP, NAT, dan routing dasar · MikroTik',
+    'administrasi sistem dasar · Linux Debian',
+    'alur DHCP, DNS, dan NAT · simulasi edukatif',
   ],
-  aboutParagraphs: [
-    'Saya adalah siswa SMK Madinatul Quran jurusan Teknik Komputer dan Jaringan (TKJ). Kegiatan belajar saya sehari-hari berfokus pada jaringan komputer, mulai dari mengatur router MikroTik, merancang simulasi topologi di Cisco Packet Tracer, sampai mengelola sistem dasar menggunakan Linux Debian 12.',
-    'Di sekolah, saya juga mendapatkan pelajaran UI dan UX. Karena itu, setiap kali ingin membuat website, saya terbiasa merancang tampilannya terlebih dahulu di Figma supaya tata letak dan alurnya rapi sebelum mulai membuat kode.',
-    'Saya bukan seorang developer ahli, melainkan pelajar TKJ yang hobi membuat website sebagai sarana latihan dan mencoba hal baru di luar jam praktik jaringan.',
+  aboutSections: [
+    {
+      heading: 'Identitas',
+      text: 'Saya siswa SMK Madinatul Quran jurusan Teknik Komputer dan Jaringan (TKJ), dengan ketertarikan utama pada jaringan komputer.',
+    },
+    {
+      heading: 'Fokus belajar',
+      text: 'Saya mempelajari konfigurasi dasar MikroTik, IP addressing dan subnetting melalui Cisco Packet Tracer, serta administrasi dasar Linux Debian 12.',
+    },
+    {
+      heading: 'Arah pengembangan',
+      text: 'Saya ingin terus memperkuat dasar jaringan dan berkembang menuju bidang Network Engineering. UI/UX dan web saya gunakan sebagai kemampuan pendukung.',
+    },
   ],
   email: 'mhasy.gaming@gmail.com',
   instagram: {
@@ -231,54 +240,70 @@ export const PROFILE = {
 
 export const SKILL_GROUPS: SkillGroup[] = [
   {
-    id: 'tkj-network',
-    title: 'Jaringan & Sistem (TKJ)',
-    roleTag: 'Fokus Utama',
+    id: 'networking',
+    title: 'Networking',
+    roleTag: 'Konsep & simulasi',
     accent: 'blue',
     items: [
       {
-        name: 'MikroTik',
-        detail: 'Konfigurasi routing dasar, DHCP, NAT, firewall, dan manajemen bandwidth.',
+        name: 'IP Addressing & Subnetting',
+        detail: 'Materi simulasi topologi dan pembagian subnet melalui Cisco Packet Tracer.',
       },
       {
-        name: 'Cisco Packet Tracer',
-        detail: 'Simulasi topologi jaringan, pembagian subnet IP, serta pengaturan VLAN.',
+        name: 'DHCP, NAT & Routing',
+        detail: 'Konsep dan konfigurasi dasar MikroTik yang dipelajari dalam praktik pembelajaran.',
       },
       {
-        name: 'Linux Debian 12',
-        detail: 'Pengoperasian CLI, pengaturan jaringan dasar, hak akses file, dan layanan server.',
+        name: 'DNS',
+        detail: 'Alur DNS ditampilkan di Network Lab simulasi; konfigurasi server DNS nyata belum didokumentasikan.',
       },
     ],
   },
   {
-    id: 'ui-ux',
-    title: 'UI/UX Design',
-    roleTag: 'Pelajaran Sekolah',
-    accent: 'red',
-    items: [
-      {
-        name: 'Figma',
-        detail: 'Merancang wireframe, tata letak halaman, dan alur pengguna sebelum coding.',
-      },
-      {
-        name: 'Kerapian & Keterbacaan',
-        detail: 'Menjaga ukuran teks, jarak antar bagian, serta kontras warna agar nyaman dilihat.',
-      },
-    ],
-  },
-  {
-    id: 'web-dev',
-    title: 'Pembuatan Website',
-    roleTag: 'Minat & Latihan',
+    id: 'network-devices',
+    title: 'Network Devices',
+    roleTag: 'Pembelajaran dasar',
     accent: 'yellow',
     items: [
       {
-        name: 'HTML, CSS & Tailwind CSS',
-        detail: 'Menerapkan desain dari Figma menjadi halaman web yang rapi di desktop dan HP.',
+        name: 'MikroTik',
+        detail: 'Mempelajari konfigurasi dasar router untuk routing, DHCP, NAT, dan firewall.',
       },
       {
-        name: 'JavaScript, React & TypeScript',
-        detail: 'Mempelajari pembuatan komponen dan logika interaktif lewat proyek latihan.',
+        name: 'Winbox',
+        detail: 'Rincian praktik belum tersedia; belum ditampilkan sebagai pengalaman terverifikasi.',
+      },
+    ],
+  },
+  {
+    id: 'operating-systems',
+    title: 'Operating Systems',
+    roleTag: 'Pembelajaran dasar',
+    accent: 'green',
+    items: [
+      {
+        name: 'Linux Debian 12',
+        detail: 'Dasar penggunaan CLI, pengaturan jaringan, hak akses file, dan layanan server.',
+      },
+    ],
+  },
+  {
+    id: 'supporting',
+    title: 'Supporting Skills',
+    roleTag: 'Kemampuan pendukung',
+    accent: 'red',
+    items: [
+      {
+        name: 'HTML, CSS & JavaScript',
+        detail: 'Diterapkan dalam proyek website latihan sebagai kemampuan pendukung.',
+      },
+      {
+        name: 'UI/UX Design · Figma',
+        detail: 'Materi sekolah untuk merancang wireframe, tata letak, dan alur pengguna.',
+      },
+      {
+        name: 'React & TypeScript',
+        detail: 'Teknologi pada proyek web latihan; dipelajari melalui komponen dan logika interaktif.',
       },
       {
         name: 'Google AI Studio',
@@ -323,22 +348,22 @@ export const PROJECTS: ProjectItem[] = [
     stack: ['React', 'TypeScript', 'Tailwind CSS', 'Vite', 'LocalStorage', 'Gemini API'],
     screenshots: [
       {
-        src: '/assets/aistudio/image_24d848bf.png',
+        src: '/assets/aistudio/image_24d848bf.webp',
         alt: 'Tampilan dashboard SakuKu dengan arus saldo pekan ini dan skor kesehatan keuangan AI',
         label: 'Dashboard & Analisis AI',
       },
       {
-        src: '/assets/aistudio/image_5fb74451.png',
+        src: '/assets/aistudio/image_5fb74451.webp',
         alt: 'Tampilan halaman laporan bulanan SakuKu dengan rekapitulasi pemasukan dan pengeluaran',
         label: 'Laporan Bulanan',
       },
       {
-        src: '/assets/aistudio/image_07726a38.png',
+        src: '/assets/aistudio/image_07726a38.webp',
         alt: 'Tampilan halaman riwayat transaksi SakuKu dengan pencarian, filter kategori, dan ekspor CSV',
         label: 'Riwayat Transaksi',
       },
       {
-        src: '/assets/aistudio/image_fcf99586.png',
+        src: '/assets/aistudio/image_fcf99586.webp',
         alt: 'Tampilan grafik tren pengeluaran mingguan SakuKu dan ringkasan pemasukan pengeluaran bulanan',
         label: 'Tren Pengeluaran Mingguan',
       },
@@ -440,22 +465,22 @@ export const PROJECTS: ProjectItem[] = [
     stack: ['React', 'JavaScript', 'Tailwind CSS', 'Chart Visualization', 'JSON Dataset', 'Vercel'],
     screenshots: [
       {
-        src: '/assets/aistudio/image_f6bb596f.png',
+        src: '/assets/aistudio/image_f6bb596f.webp',
         alt: 'Tampilan beranda KPK Intelligence dengan ringkasan transparansi penindakan',
         label: 'Beranda Terminal',
       },
       {
-        src: '/assets/aistudio/image_e00b2da7.png',
+        src: '/assets/aistudio/image_e00b2da7.webp',
         alt: 'Tampilan Live Analytics KPK Intelligence dengan grafik 10 kasus terbesar dan distribusi sektor',
         label: 'Live Analytics',
       },
       {
-        src: '/assets/aistudio/image_2d6ba8f3.png',
+        src: '/assets/aistudio/image_2d6ba8f3.webp',
         alt: 'Tampilan terminal analitik keuangan dan live audit stream KPK Intelligence per sektor',
         label: 'Asset Intelligence Terminal',
       },
       {
-        src: '/assets/aistudio/image_b0e125dd.png',
+        src: '/assets/aistudio/image_b0e125dd.webp',
         alt: 'Tampilan halaman dossier pelaku kasus korupsi pada KPK Intelligence',
         label: 'Dossier Pelaku',
       },
@@ -556,22 +581,22 @@ export const PROJECTS: ProjectItem[] = [
     stack: ['HTML5', 'CSS3 / Tailwind CSS', 'JavaScript', 'Figma', 'Vercel'],
     screenshots: [
       {
-        src: '/assets/aistudio/image_de9c76d1.png',
+        src: '/assets/aistudio/image_de9c76d1.webp',
         alt: 'Tampilan halaman beranda dan profil perusahaan Gantthers Barbershop',
         label: 'Beranda & Profil',
       },
       {
-        src: '/assets/aistudio/image_bf3108c2.png',
+        src: '/assets/aistudio/image_bf3108c2.webp',
         alt: 'Tampilan bagian profil statistik cabang dan pelanggan Gantthers Barbershop',
         label: 'Statistik & Profil',
       },
       {
-        src: '/assets/aistudio/image_760ab1ae.png',
+        src: '/assets/aistudio/image_760ab1ae.webp',
         alt: 'Tampilan jam operasional khusus dan daftar artikel blog Gantthers Barbershop',
         label: 'Jam Buka & Blog',
       },
       {
-        src: '/assets/aistudio/image_7da869d0.png',
+        src: '/assets/aistudio/image_7da869d0.webp',
         alt: 'Tampilan bagian artikel perawatan rambut dan footer Gantthers Barbershop',
         label: 'Artikel & Footer',
       },
@@ -667,22 +692,22 @@ export const PROJECTS: ProjectItem[] = [
     stack: ['HTML5 Canvas', 'JavaScript / TypeScript', 'Google AI Studio', 'Vercel'],
     screenshots: [
       {
-        src: '/assets/aistudio/image_f59ec60e.png',
+        src: '/assets/aistudio/image_f59ec60e.webp',
         alt: 'Layar loading Cyber Pursuit dengan tachometer neon dan indikator turbo',
         label: 'Loading & Speedometer HUD',
       },
       {
-        src: '/assets/aistudio/image_e049b6ce.png',
+        src: '/assets/aistudio/image_e049b6ce.webp',
         alt: 'Tampilan lobby Escape the Police untuk memilih arena balap dan tingkat kesulitan',
         label: 'Lobby & Pilih Arena',
       },
       {
-        src: '/assets/aistudio/image_e85edb0d.png',
+        src: '/assets/aistudio/image_e85edb0d.webp',
         alt: 'Tampilan garasi dan armada mobil Escape the Police lengkap dengan perbandingan performa mesin',
         label: 'Garasi & Armada',
       },
       {
-        src: '/assets/aistudio/image_d4ad03ad.png',
+        src: '/assets/aistudio/image_d4ad03ad.webp',
         alt: 'Tampilan gameplay Escape the Police dengan mobil polisi, bar nitro, dan pulsa EMP',
         label: 'Gameplay Kejar-Kejaran',
       },
@@ -785,7 +810,7 @@ export const CISCO_CERTIFICATE = {
   previewImage: {
     title: 'Sertifikat Networking Basics — Cisco Networking Academy',
     caption: 'Diterbitkan 27 September 2025 · SMK Madinatul Quran (22 Jam)',
-    src: '/assets/aistudio/cisco_networking_basics_cert.png',
+    src: '/assets/aistudio/cisco_networking_basics_cert.webp',
     alt: 'Sertifikat kelulusan resmi Networking Basics Cisco Networking Academy atas nama hasyim nasution dari SMK Madinatul Quran',
   },
   pdfUrl:
@@ -818,14 +843,14 @@ export const ACHIEVEMENT = {
       id: 'cert',
       title: 'Certificate of Completion — Data Detective Bootcamp 2026',
       caption: 'Sertifikat kelulusan resmi dari SSBDA Laboratory SBM ITB (Tim Gokfive · 6 Modul)',
-      src: '/assets/aistudio/Congrats__Data_Detective__ed213763.png',
+      src: '/assets/aistudio/Congrats__Data_Detective__ed213763.webp',
       alt: 'Certificate of Completion Data Detective Bootcamp 2026 untuk Gokfive dari SSBDA SBM ITB',
     },
     {
       id: 'grad',
       title: 'Graduation Party Invitation — SBM ITB Bandung',
       caption: 'Dokumentasi acara wisuda 7 November 2026 di SBM ITB, Jl. Ganesa No. 10, Bandung',
-      src: '/assets/aistudio/image_566234ce.png',
+      src: '/assets/aistudio/image_566234ce.webp',
       alt: 'Undangan Graduation Party Data Detective Bootcamp 2026 di SBM ITB Bandung pada 7 November 2026',
     },
   ],

@@ -45,12 +45,12 @@ function readInitialMode(): PortfolioMode {
   if (typeof window !== 'undefined') {
     try {
       const stored = window.localStorage.getItem(STORAGE_KEY);
-      if (stored === 'network') return 'network';
+      if (stored === 'network' || stored === 'gdg') return stored;
     } catch {
       // Ignore storage access restriction
     }
   }
-  return 'gdg';
+  return 'network';
 }
 
 function readInitialSoundEnabled(): boolean {

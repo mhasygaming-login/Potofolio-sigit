@@ -1,6 +1,6 @@
-# Sigit Hasyim Nasution — TKJ & Web Portfolio
+# Sigit Hasyim Nasution — TKJ Networking Portfolio
 
-Personal portfolio of **Sigit Hasyim Nasution**, a **Teknik Komputer dan Jaringan (TKJ)** vocational high school student at **SMK Madinatul Quran** who practices network engineering (**MikroTik**, **Cisco Packet Tracer**, **Linux Debian 12**) and builds web interfaces designed first in **Figma**.
+Personal portfolio of **Sigit Hasyim Nasution**, a **Teknik Komputer dan Jaringan (TKJ)** student at **SMK Madinatul Quran** building a foundation in computer networking through basic MikroTik learning, Cisco Packet Tracer simulations, and Linux Debian 12 administration. UI/UX and web development remain supporting interests.
 
 **Language / Bahasa:** [English](#english) · [Bahasa Indonesia](#bahasa-indonesia)
 
@@ -12,7 +12,7 @@ Personal portfolio of **Sigit Hasyim Nasution**, a **Teknik Komputer dan Jaringa
 
 ### 1. Portfolio Showcase Overview
 
-This web application presents Sigit's vocational networking background alongside UI/UX case studies and front-end web practice projects. Rather than disguising school assignments as production enterprise software, every project explicitly documents:
+The first-visit experience opens in **Network Mode** and presents Sigit as a TKJ student and networking enthusiast. The existing **GDG Bogor Mode** remains available for his community identity. A featured interactive Network Lab demonstrates educational topology and protocol-flow simulations; its example IP addresses and configurations are not claims of physical deployment or field testing. UI/UX case studies and web practice projects remain available as supporting work. Rather than disguising school assignments as production enterprise software, every project explicitly documents:
 
 - **Problem & Solution Approach** — What problem the project explores and how it was structured.
 - **My Role & Contribution** — Clear separation between manual work (Figma layout, component logic, deployment) and AI-assisted parts.
@@ -22,6 +22,7 @@ This web application presents Sigit's vocational networking background alongside
 
 | Category | Item | Highlight |
 | :--- | :--- | :--- |
+| **Interactive Lab** | **Network Lab** | Existing topology and protocol-flow simulation; example scenario only, not a physical network deployment. |
 | **Main Project** | **SakuKu** | Local-first personal finance tracker with browser `LocalStorage` persistence and optional Gemini AI summary. |
 | **Main Project** | **KPK Intelligence** | Non-official school data visualization dashboard mapping public anti-corruption case datasets and sector charts. |
 | **Main Project** | **Gantthers Barbershop** | Fictional business company profile audited for metric consistency and clear booking simulation labeling. |
@@ -139,7 +140,7 @@ To prevent cards and secondary text from washing out in bright **Chrome Light Mo
 
 #### Prerequisites
 
-- **Node.js** 18+ (recommended LTS)
+- **Node.js** 20.19+ or 22.12+ (recommended LTS)
 - **npm** (or **Bun** — lockfile included)
 
 #### Setup & Scripts
@@ -154,7 +155,7 @@ npm run dev
 # 3. Run TypeScript static typecheck
 npm run lint
 
-# 4. Build optimized production bundle into dist/
+# 4. Build a standalone dist/index.html with local assets inlined
 npm run build
 
 # 5. Preview the production build locally
@@ -164,6 +165,8 @@ npm run preview
 npm run clean
 ```
 
+The build produces a single self-contained `dist/index.html`. Copy only that file to your web server; Google Fonts continue to load from their public CDN.
+
 ---
 
 <a id="bahasa-indonesia"></a>
@@ -172,7 +175,9 @@ npm run clean
 
 ### 1. Ringkasan Portofolio
 
-Aplikasi web ini merupakan portofolio pribadi **Sigit Hasyim Nasution**, siswa jurusan **Teknik Komputer dan Jaringan (TKJ)** di **SMK Madinatul Quran**. Situs ini memadukan latar belakang praktik jaringan komputer (**MikroTik**, **Cisco Packet Tracer**, dan **Linux Debian 12**) dengan ketertarikan pada desain **UI/UX di Figma** serta pembuatan website latihan.
+Aplikasi web ini merupakan portofolio pribadi **Sigit Hasyim Nasution**, siswa jurusan **Teknik Komputer dan Jaringan (TKJ)** di **SMK Madinatul Quran** yang sedang membangun dasar computer networking melalui pembelajaran MikroTik, simulasi Cisco Packet Tracer, dan administrasi Linux Debian 12. UI/UX serta pembuatan website menjadi kemampuan pendukung.
+
+Pengunjung pertama kali diarahkan ke **Network Mode**; **GDG Bogor Mode** tetap tersedia sebagai representasi identitas komunitas. Network Lab yang ditampilkan adalah simulasi edukatif dengan alamat IP dan konfigurasi contoh, bukan bukti deployment jaringan fisik atau pengujian lapangan.
 
 Setiap proyek di dalamnya ditulis secara jujur dan terstruktur, mencakup:
 
@@ -184,6 +189,7 @@ Setiap proyek di dalamnya ditulis secara jujur dan terstruktur, mencakup:
 
 | Kategori | Judul | Ringkasan |
 | :--- | :--- | :--- |
+| **Lab Interaktif** | **Network Lab** | Simulasi topologi dan alur protokol edukatif; skenario contoh, bukan deployment jaringan fisik. |
 | **Proyek Utama** | **SakuKu** | Pencatat keuangan pribadi *local-first* berbasis `LocalStorage` browser dengan analisis AI opsional. |
 | **Proyek Utama** | **KPK Intelligence** | Proyek sekolah nonresmi untuk visualisasi dataset publik kasus korupsi dan distribusi sektor. |
 | **Proyek Utama** | **Gantthers Barbershop** | Website *company profile* studi kasus bisnis fiktif dengan audit konsistensi data dan simulasi booking. |
@@ -301,7 +307,7 @@ Agar kotak kartu, batas (*border*), dan teks tetap terbaca tegas pada browser **
 
 #### Prasyarat
 
-- **Node.js** versi 18+
+- **Node.js** versi 20.19+ atau 22.12+
 - **npm** (atau **Bun**)
 
 #### Langkah & Perintah
@@ -316,7 +322,7 @@ npm run dev
 # 3. Periksa tipe TypeScript tanpa menghasilkan file output
 npm run lint
 
-# 4. Bangun versi produksi ke folder dist/
+# 4. Hasilkan dist/index.html mandiri dengan aset lokal ter-inline
 npm run build
 
 # 5. Uji hasil build produksi secara lokal
@@ -325,3 +331,5 @@ npm run preview
 # 6. Bersihkan folder hasil build
 npm run clean
 ```
+
+Hasil build berupa satu file mandiri `dist/index.html`. Cukup salin file tersebut ke server; Google Fonts tetap dimuat dari CDN publik.

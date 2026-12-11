@@ -9,7 +9,7 @@ import { NetworkCoreBadgeSticker, SignalBeaconSticker } from './NetworkHeroStick
 import { NetworkIdentityPanel } from './NetworkIdentityPanel';
 
 interface HeroProps {
-  onExploreProjects: () => void;
+  onOpenNetworkLab: () => void;
   onContact: () => void;
   onOpenCommandPalette?: () => void;
 }
@@ -25,13 +25,13 @@ interface ConfettiPiece {
   shape: number;
 }
 
-const NAME_LINES = ['Sigit', 'Hasyim', 'Nasution'];
+const NAME_LINES = ['Sigit Hasyim', 'Nasution'];
 const SMOOTH_EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 const DURATION = 0.4;
 const STAGGER = 0.07;
 
 export const Hero: React.FC<HeroProps> = ({
-  onExploreProjects,
+  onOpenNetworkLab,
   onContact,
   onOpenCommandPalette,
 }) => {
@@ -218,7 +218,7 @@ export const Hero: React.FC<HeroProps> = ({
 
       <div className="mx-auto grid w-[min(1120px,calc(100%-32px))] grid-cols-1 items-center gap-10 sm:gap-12 lg:grid-cols-12 lg:gap-10">
         {/* Left Column: Parallel Balanced Entrance, Name Leads Immediately */}
-        <div className="lg:col-span-7">
+        <div className="order-last lg:order-first lg:col-span-7">
           {/* Step 1 (70ms): Role kicker */}
           <motion.div
             initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
@@ -240,7 +240,7 @@ export const Hero: React.FC<HeroProps> = ({
             animate={{ opacity: 1, y: 0 }}
             transition={fadeUpTransition(0)}
             aria-label={PROFILE.name}
-            className="text-[clamp(2.35rem,11vw,3.5rem)] font-extrabold leading-[0.96] tracking-[-0.04em] text-[var(--text)] sm:text-6xl lg:text-[5.25rem]"
+            className="text-[clamp(2.5rem,9vw,4.25rem)] font-extrabold leading-[1.02] tracking-[-0.045em] text-[var(--text)] sm:text-6xl lg:text-[4.5rem]"
           >
             {NAME_LINES.map((line) => (
               <span key={line} className="block">
@@ -249,24 +249,33 @@ export const Hero: React.FC<HeroProps> = ({
             ))}
           </motion.h1>
 
-          {/* Step 2 (140ms): Summary copy */}
           <motion.p
             initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={fadeUpTransition(2)}
-            className="mt-6 max-w-[54ch] text-base leading-relaxed text-[var(--muted)] sm:text-lg"
+            className="mt-4 text-base font-bold tracking-tight text-[var(--action)] sm:text-lg"
+          >
+            Building My Foundation in Computer Networking
+          </motion.p>
+
+          {/* Step 3 (210ms): Summary copy */}
+          <motion.p
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={fadeUpTransition(3)}
+            className="mt-3 max-w-[54ch] text-base leading-relaxed text-[var(--muted)] sm:text-lg"
           >
             {PROFILE.heroSummary}
           </motion.p>
 
-          {/* Step 3 (210ms): Calm focus line */}
+          {/* Step 4 (280ms): Calm focus line */}
           <motion.div
             initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={fadeUpTransition(3)}
+            transition={fadeUpTransition(4)}
             className="mt-4 flex min-h-[2.2em] flex-wrap items-baseline gap-1.5 text-sm font-semibold text-[var(--text)] sm:text-base"
           >
-            <span>Yang sering saya kerjakan:</span>
+            <span>Fokus belajar:</span>
             <AnimatePresence mode="wait">
               <motion.span
                 key={rotorIdx}
@@ -286,22 +295,22 @@ export const Hero: React.FC<HeroProps> = ({
             </AnimatePresence>
           </motion.div>
 
-          {/* Step 4 (280ms): CTA buttons + M3 Command Palette shortcut */}
+          {/* Step 5 (350ms): CTA buttons + M3 Command Palette shortcut */}
           <motion.div
             initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={fadeUpTransition(4)}
+            transition={fadeUpTransition(5)}
             className="mt-8 flex flex-wrap items-center gap-2.5 sm:gap-3"
           >
             <a
-              href="#project"
+              href="#network-lab"
               onClick={(e) => {
                 e.preventDefault();
-                onExploreProjects();
+                onOpenNetworkLab();
               }}
               className="m3-btn inline-flex min-h-[46px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[var(--action)] px-6 text-sm font-bold text-[var(--on-action)] no-underline hover:brightness-110 sm:min-h-[48px] sm:w-auto"
             >
-              <span>Lihat Studi Kasus Project</span>
+              <span>Buka Network Lab</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
 
@@ -331,8 +340,8 @@ export const Hero: React.FC<HeroProps> = ({
         </div>
 
         {/* Right Column: Animates in Parallel with Left Column */}
-        <div className="pb-6 sm:pb-4 lg:col-span-5 lg:pb-0">
-          <div className="relative mx-auto aspect-square w-full max-w-[380px] sm:max-w-[420px]">
+        <div className="order-first pb-6 sm:pb-4 lg:order-last lg:col-span-5 lg:pb-0">
+          <div className="relative mx-auto aspect-square w-[min(100%,260px)] sm:w-full sm:max-w-[380px] lg:max-w-[420px]">
             {/* Draggable Sticker 1 (GDG Spark vs Network Core Badge) — step 3 (210ms) */}
             <motion.div
               aria-hidden="true"
@@ -557,8 +566,11 @@ export const Hero: React.FC<HeroProps> = ({
               >
                 {!photoError && (
                   <img
-                    src="/assets/aistudio/Pemandangan_gunung_berkabut_di_ketinggian_967760b0.png"
+                    src="/assets/aistudio/Pemandangan_gunung_berkabut_di_ketinggian_967760b0.webp"
                     alt="Foto setengah badan Sigit Hasyim Nasution"
+                    loading="eager"
+                    fetchPriority="high"
+                    decoding="async"
                     onLoad={() => setPhotoLoaded(true)}
                     onError={() => setPhotoError(true)}
                     className={`absolute inset-0 h-full w-full origin-[50%_44%] scale-[1.58] object-cover object-center transition-opacity duration-300 ${

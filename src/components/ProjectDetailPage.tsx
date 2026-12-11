@@ -224,6 +224,8 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
                 <img
                   src={shot.src}
                   alt={shot.alt}
+                  loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
                 />
               </div>

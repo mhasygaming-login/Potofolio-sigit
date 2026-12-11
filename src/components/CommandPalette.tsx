@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowRight,
+  AlertCircle,
   Award,
   Check,
   Copy,
@@ -16,6 +17,7 @@ import {
 } from 'lucide-react';
 import { BRAND_COLORS, NETWORK_BRAND_COLORS, PROFILE, PROJECTS } from '../data/portfolioData';
 import { useTheme } from '../context/ThemeContext';
+import { copyTextToClipboard } from '../utils/copyTextToClipboard';
 
 interface CommandPaletteProps {
   isOpen: boolean;
@@ -47,7 +49,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   const { isNetworkMode, toggleMode } = useTheme();
   const [query, setQuery] = useState('');
   const [activeIdx, setActiveIdx] = useState(0);
-  const [copied, setCopied] = useState(false);
+  const [copyStatus, setCopyStatus] = useState<'idle' | 'success' | 'error'>('idle');
   const inputRef = useRef<HTMLInputElement>(null);
   const topPalette = isNetworkMode ? NETWORK_BRAND_COLORS : BRAND_COLORS;
 
@@ -80,9 +82,10 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       {
         id: 'nav-skill',
         group: 'Navigasi Bagian',
-        label: 'Keahlian & Perangkat',
+        label: 'Networking, Keahlian & Perangkat',
         hint: '#skill',
-        keywords: 'keahlian skill tkj mikrotik cisco packet tracer linux debian 12 figma react',
+        keywords:
+          'keahlian skill tkj networking ip addressing subnetting dhcp nat dns routing mikrotik cisco packet tracer linux debian 12 winbox figma react',
         icon: Layers,
         action: () => {
           onClose();
@@ -92,9 +95,9 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       {
         id: 'nav-project',
         group: 'Navigasi Bagian',
-        label: 'Project & Studi Kasus',
+        label: 'Project, Studi Kasus & Network Lab',
         hint: '#project',
-        keywords: 'project proyek studi kasus karya',
+        keywords: 'project proyek studi kasus karya network lab simulasi topologi jaringan',
         icon: FolderKanban,
         action: () => {
           onClose();
@@ -158,20 +161,21 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       {
         id: 'act-copy-email',
         group: 'Aksi Cepat',
-        label: copied ? 'Email tersalin ke clipboard' : `Salin Email (${PROFILE.email})`,
+        label:
+          copyStatus === 'success'
+            ? 'Email tersalin ke clipboard'
+            : `Salin Email (${PROFILE.email})`,
         hint: 'Clipboard',
         keywords: 'salin copy email kontak',
-        icon: copied ? Check : Copy,
+        icon: copyStatus === 'success' ? Check : copyStatus === 'error' ? AlertCircle : Copy,
         action: async () => {
-          try {
-            await navigator.clipboard.writeText(PROFILE.email);
-            setCopied(true);
+          const copied = await copyTextToClipboard(PROFILE.email);
+          setCopyStatus(copied ? 'success' : 'error');
+          if (copied) {
             window.setTimeout(() => {
-              setCopied(false);
+              setCopyStatus('idle');
               onClose();
             }, 600);
-          } catch {
-            onClose();
           }
         },
       },
@@ -215,7 +219,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
 
     return [...sectionItems, ...projectItems, ...quickActions];
   }, [
-    copied,
+    copyStatus,
     isNetworkMode,
     onClose,
     onNavigateSection,
@@ -240,6 +244,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
     if (!isOpen) return;
     setQuery('');
     setActiveIdx(0);
+    setCopyStatus('idle');
     const t = window.setTimeout(() => inputRef.current?.focus(), 20);
     return () => window.clearTimeout(t);
   }, [isOpen]);
@@ -324,6 +329,21 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
+        <p
+          className={
+            copyStatus === 'error'
+              ? 'mx-4 mb-2 rounded-lg border border-[var(--line)] bg-[var(--surface)] px-3 py-2 text-xs text-[var(--text)]'
+              : 'sr-only'
+          }
+          role="status"
+          aria-live="polite"
+        >
+          {copyStatus === 'success'
+            ? 'Alamat email berhasil disalin.'
+            : copyStatus === 'error'
+              ? 'Email tidak dapat disalin. Salin alamat dari bagian Kontak.'
+              : ''}
+        </p>
 
         {/* Results */}
         <div className="max-h-[56vh] overflow-y-auto p-2.5">

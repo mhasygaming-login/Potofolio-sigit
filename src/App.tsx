@@ -24,7 +24,7 @@ import { NetworkCinematicTransition } from './components/NetworkCinematicTransit
 import { useTheme } from './context/ThemeContext';
 
 export default function App() {
-  const { mode } = useTheme();
+  const { mode, setMode } = useTheme();
   const [selectedSlug, setSelectedSlug] = useState<string | null>(null);
   const [projectFilter, setProjectFilter] = useState<'utama' | 'semua' | 'eksperimen'>('utama');
   const [techFilter, setTechFilter] = useState<TechFilterState | null>(null);
@@ -118,6 +118,14 @@ export default function App() {
     }
   };
 
+  const openNetworkLab = () => {
+    setMode('network');
+    window.setTimeout(() => {
+      refreshScrollTriggers();
+      scrollToSection('network-lab');
+    }, 180);
+  };
+
   const handleFilterByTechnology = (tech: string, sourceProject: { slug: string; title: string }) => {
     setTechFilter({
       tech,
@@ -168,7 +176,7 @@ export default function App() {
       ) : (
         <main ref={mainRef}>
           <Hero
-            onExploreProjects={() => navigateHome('project')}
+            onOpenNetworkLab={openNetworkLab}
             onContact={() => navigateHome('kontak')}
             onOpenCommandPalette={() => setIsCommandOpen(true)}
           />
@@ -184,6 +192,7 @@ export default function App() {
             visibleProjects={visibleProjects}
             onOpenProjectDetail={openProjectDetail}
             onOpenLightbox={setLightboxMedia}
+            onOpenNetworkLab={openNetworkLab}
           />
         </main>
       )}

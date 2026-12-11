@@ -7,10 +7,10 @@
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 14 8 32' stroke='%234285f4'/%3E%3Cpath d='M8 32 22 50' stroke='%23ea4335'/%3E%3Cpath d='M42 14 56 32' stroke='%23fbbc04'/%3E%3Cpath d='M56 32 42 50' stroke='%2334a853'/%3E%3C/g%3E%3C/svg%3E"
     />
-    <title>Sigit Hasyim Nasution — Portofolio TKJ, UI/UX Figma &amp; Latihan Web</title>
+    <title>Sigit Hasyim Nasution — TKJ Student | Networking Enthusiast</title>
     <meta
       name="description"
-      content="Portofolio Sigit Hasyim Nasution, siswa TKJ SMK Madinatul Quran yang terbiasa dengan MikroTik, Cisco Packet Tracer, dan Linux Debian 12, serta gemar mendesain di Figma dan membuat website."
+      content="Portofolio Sigit Hasyim Nasution, siswa TKJ yang sedang membangun dasar computer networking melalui pembelajaran MikroTik, simulasi IP dan subnetting, serta administrasi Linux Debian."
     />
     <meta name="author" content="Sigit Hasyim Nasution" />
     <meta name="robots" content="index, follow" />
@@ -23,35 +23,35 @@
     <meta property="og:site_name" content="Sigit Hasyim Nasution" />
     <meta
       property="og:title"
-      content="Sigit Hasyim Nasution — Portofolio TKJ, UI/UX Figma &amp; Latihan Web"
+      content="Sigit Hasyim Nasution — TKJ Student | Networking Enthusiast"
     />
     <meta
       property="og:description"
-      content="Siswa TKJ SMK Madinatul Quran dengan pengalaman praktik MikroTik, Cisco Packet Tracer, dan Linux Debian 12, serta hobi merancang antarmuka di Figma dan membangun website."
+      content="Siswa TKJ yang sedang membangun fondasi computer networking melalui pembelajaran MikroTik, simulasi IP addressing dan subnetting, serta administrasi Linux Debian."
     />
-    <meta property="og:image" content="/src/assets/images/og_portfolio_card_1794879949301.jpg" />
-    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image" content="/og-preview.svg" />
+    <meta property="og:image:type" content="image/svg+xml" />
     <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="675" />
+    <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="Kartu pratinjau portofolio Sigit Hasyim Nasution — Siswa TKJ, UI/UX Figma, dan latihan website."
+      content="Portofolio Sigit Hasyim Nasution, TKJ Student dan Networking Enthusiast yang sedang membangun dasar computer networking."
     />
 
     <!-- Twitter / X Summary Large Image Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
-      content="Sigit Hasyim Nasution — Portofolio TKJ, UI/UX Figma &amp; Latihan Web"
+      content="Sigit Hasyim Nasution — TKJ Student | Networking Enthusiast"
     />
     <meta
       name="twitter:description"
-      content="Portofolio siswa TKJ SMK Madinatul Quran: praktik jaringan MikroTik, Cisco Packet Tracer, Linux Debian 12, serta hobi desain Figma dan pembuatan website."
+      content="Portofolio siswa TKJ yang sedang belajar computer networking, MikroTik, IP addressing, subnetting, dan Linux Debian."
     />
-    <meta name="twitter:image" content="/src/assets/images/og_portfolio_card_1794879949301.jpg" />
+    <meta name="twitter:image" content="/og-preview.svg" />
     <meta
       name="twitter:image:alt"
-      content="Kartu pratinjau portofolio Sigit Hasyim Nasution."
+      content="Sigit Hasyim Nasution — TKJ Student | Networking Enthusiast."
     />
 
     <!-- Dynamic canonical & og:url resolution for SPA context -->
@@ -75,13 +75,16 @@
       (function () {
         try {
           var savedMode = window.localStorage.getItem('sigit-portfolio-mode');
-          var mode = savedMode === 'network' ? 'network' : 'gdg';
+          var mode = savedMode === 'gdg' ? 'gdg' : 'network';
           document.documentElement.setAttribute('data-theme-mode', mode);
           if (mode === 'network') {
             document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
           }
         } catch (e) {
-          document.documentElement.setAttribute('data-theme-mode', 'gdg');
+          document.documentElement.setAttribute('data-theme-mode', 'network');
+          document.documentElement.classList.add('dark');
         }
       })();
     </script>
@@ -103,17 +106,20 @@
           "@type": "Person",
           "name": "Sigit Hasyim Nasution",
           "jobTitle": "Siswa Teknik Komputer dan Jaringan (TKJ)",
-          "description": "Siswa SMK Madinatul Quran jurusan Teknik Komputer dan Jaringan (TKJ) yang terbiasa menggunakan MikroTik, Cisco Packet Tracer, Linux Debian 12, serta gemar mendesain UI/UX di Figma dan membuat website.",
+          "description": "Siswa SMK Madinatul Quran jurusan Teknik Komputer dan Jaringan (TKJ) yang sedang membangun fondasi computer networking melalui pembelajaran MikroTik, simulasi IP addressing dan subnetting, serta administrasi Linux Debian.",
           "email": "mailto:mhasy.gaming@gmail.com",
-          "image": "/src/assets/images/og_portfolio_card_1794879949301.jpg",
+          "image": "/og-preview.svg",
           "sameAs": [
             "https://www.instagram.com/mhasy_hasyim/"
           ],
           "knowsAbout": [
             "Teknik Komputer dan Jaringan",
-            "MikroTik",
+            "Computer networking (sedang dipelajari)",
+            "MikroTik (konfigurasi dasar dalam pembelajaran)",
+            "IP addressing dan subnetting (simulasi Cisco Packet Tracer)",
             "Cisco Packet Tracer",
-            "Linux Debian 12",
+            "Linux Debian 12 (administrasi dasar)",
+            "DHCP, NAT, DNS, dan routing (konsep dan simulasi)",
             "UI/UX Design",
             "Figma",
             "HTML & CSS",

@@ -1,25 +1,22 @@
 import React, { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { ArrowLeftRight, Check, Copy, ExternalLink } from 'lucide-react';
+import { AlertCircle, ArrowLeftRight, Check, Copy, ExternalLink } from 'lucide-react';
 import { BRAND_COLORS, NETWORK_BRAND_COLORS, PROFILE } from '../data/portfolioData';
 import { useTheme } from '../context/ThemeContext';
 import { NetworkCoreMiniMark } from './NetworkCoreEmblem';
+import { copyTextToClipboard } from '../utils/copyTextToClipboard';
 
 export const TkjIdentityCard: React.FC = () => {
   const { isNetworkMode } = useTheme();
   const [showBack, setShowBack] = useState(false);
-  const [copied, setCopied] = useState(false);
+  const [copyStatus, setCopyStatus] = useState<'idle' | 'success' | 'error'>('idle');
   const shouldReduceMotion = Boolean(useReducedMotion());
   const palette = isNetworkMode ? NETWORK_BRAND_COLORS : BRAND_COLORS;
 
   const handleCopyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(PROFILE.email);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1800);
-    } catch {
-      setCopied(false);
-    }
+    const copied = await copyTextToClipboard(PROFILE.email);
+    setCopyStatus(copied ? 'success' : 'error');
+    window.setTimeout(() => setCopyStatus('idle'), 2500);
   };
 
   return (
@@ -173,10 +170,15 @@ export const TkjIdentityCard: React.FC = () => {
                     onClick={handleCopyEmail}
                     className="m3-btn inline-flex shrink-0 items-center gap-1 rounded-full bg-[var(--surface-tonal)] px-3 py-1.5 text-[11px] font-bold text-[var(--surface-tonal-text)] hover:brightness-95"
                   >
-                    {copied ? (
+                    {copyStatus === 'success' ? (
                       <>
                         <Check className="h-3 w-3" aria-hidden="true" />
                         <span>Tersalin</span>
+                      </>
+                    ) : copyStatus === 'error' ? (
+                      <>
+                        <AlertCircle className="h-3 w-3" aria-hidden="true" />
+                        <span>Gagal</span>
                       </>
                     ) : (
                       <>
@@ -185,6 +187,13 @@ export const TkjIdentityCard: React.FC = () => {
                       </>
                     )}
                   </button>
+                  <span className="sr-only" role="status" aria-live="polite">
+                    {copyStatus === 'success'
+                      ? 'Alamat email berhasil disalin.'
+                      : copyStatus === 'error'
+                        ? 'Email tidak dapat disalin. Silakan salin alamat secara manual.'
+                        : ''}
+                  </span>
                 </div>
 
                 <div className="flex items-center justify-between gap-2">
